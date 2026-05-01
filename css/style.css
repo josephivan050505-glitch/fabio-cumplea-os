@@ -4,18 +4,18 @@
    ============================================= */
 
 :root {
-    --bg: #E0F7FA;          /* Cielo muy claro */
-    --surface: rgba(255, 255, 255, 0.85); /* Glassmorphism claro */
-    --surface2: #ffffff;
-    --accent: #FF9800;      /* Naranja cálido y alegre */
-    --accent2: #FF5722;
-    --diamond: #00BCD4;
+    --bg: #03001C;          /* Noche cósmica profunda */
+    --surface: rgba(15, 20, 45, 0.5); /* Cristal oscuro mágico */
+    --surface2: rgba(30, 40, 80, 0.7);
+    --accent: #FFD700;      /* Oro Puro */
+    --accent2: #00E676;     /* Esmeralda Minecraft */
+    --diamond: #00E5FF;     /* Diamante brillante */
     --grass: #4CAF50;
     --green: #388E3C;
     --blue: #0288D1;
     --sky: #03A9F4;
-    --muted: #6D4C41;       /* Marrón tierra */
-    --text: #3E2723;        /* Texto marrón oscuro elegante */
+    --muted: #A0B0C0;
+    --text: #FFFFFF;        /* Blanco brillante para contraste */
     --white: #fff;
     --font-pixel: 'Press Start 2P', cursive;
     --font-body: 'Inter', system-ui, sans-serif;
@@ -31,10 +31,22 @@ html {
 
 body {
     font-family: var(--font-body);
-    background: var(--bg);
+    background: linear-gradient(135deg, #03001C 0%, #17103C 50%, #081B2A 100%);
+    background-attachment: fixed;
     color: var(--text);
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url('../assets/img/minecraft_bg.png') center/cover no-repeat;
+    opacity: 0.12;
+    mix-blend-mode: screen;
+    filter: blur(2px) saturate(1.5);
+    z-index: -1;
 }
 
 .pixel-text {
@@ -205,13 +217,7 @@ body {
 }
 
 .hero-bg {
-    position: absolute;
-    inset: 0;
-    background:
-        url('../assets/img/minecraft_bg.png') center/cover no-repeat;
-    opacity: 0.5;
-    filter: blur(4px) saturate(1.2) brightness(1.2);
-    z-index: 0;
+    display: none; /* Reemplazado por el fondo global de la página */
 }
 
 .hero-vignette {
@@ -329,16 +335,16 @@ body {
 /* TAGLINE */
 .hero-tagline {
     font-size: clamp(0.9rem, 3.5vw, 1.2rem);
-    color: var(--text);
+    color: rgba(255,255,255,0.9);
     background: var(--surface);
     padding: 15px 20px;
     border-radius: 16px;
-    border: 2px solid rgba(255,255,255,0.6);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 215, 0, 0.3); /* Borde dorado suave */
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3), inset 0 0 20px rgba(0,229,255,0.05);
+    backdrop-filter: blur(12px);
     max-width: 420px;
     line-height: 1.6;
-    font-weight: 500;
+    font-weight: 400;
     animation: fade-up 1s cubic-bezier(0.16, 1, 0.3, 1) 1.2s both;
 }
     line-height: 1.6;
@@ -737,10 +743,10 @@ body {
     gap: 12px;
     padding: 12px 16px;
     background: var(--surface);
-    border: 2px solid rgba(255,255,255,0.6);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
     border-radius: 16px;
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
 }
 
 .skill-emoji {
@@ -922,7 +928,7 @@ body {
 .flap-triangle {
     width: 100%;
     height: 60px;
-    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    background: linear-gradient(135deg, #D4AF37, #AA7700); /* Oro mágico */
     clip-path: polygon(0 0, 50% 100%, 100% 0);
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     transform-origin: top center;
@@ -933,7 +939,7 @@ body {
 }
 
 .envelope-face {
-    background: linear-gradient(135deg, #c0392b, #e74c3c);
+    background: transparent;
     border-radius: 0 0 16px 16px;
     padding: 30px 20px;
     display: flex;
@@ -1223,16 +1229,53 @@ body {
     font-size: 0.7rem;
 }
 
-/* ENVELOPE REDESIGN */
+/* EPIC ENVELOPE REDESIGN */
 .envelope {
-    background: #D7CCC8;
-    border: 4px solid #A1887F;
+    background: linear-gradient(135deg, #FFD700 0%, #B8860B 100%);
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(255, 215, 0, 0.2), inset 0 0 15px rgba(255,255,255,0.6);
+    border: 2px solid #FFF8DC;
+    position: relative;
 }
 .envelope-face {
-    background: #EFEBE9;
+    background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.15) 100%);
+    border-radius: 12px;
+}
+.seal-stamp {
+    background: #8B0000;
+    border: 3px solid #FFD700;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem !important;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+    animation: pulse-glow 2s infinite;
+    margin: 0 auto;
+}
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+    50% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.9), inset 0 0 10px #FFD700; }
 }
 .letter-card {
-    background: #fff;
-    color: var(--text);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    background: rgba(15, 20, 45, 0.95);
+    color: #FFF;
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(255, 215, 0, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 30px 20px;
 }
+.letter-title { color: var(--accent); text-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
+.letter-body { color: rgba(255,255,255,0.9); }
+.firm-line { background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+
+/* POLAROID FIX FOR DARK THEME */
+.polaroid {
+    background: #fff;
+    padding: 12px 12px 40px 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+.polaroid-label { color: #3E2723; font-weight: bold; }
