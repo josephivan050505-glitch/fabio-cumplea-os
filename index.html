@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FABIO SEBASTIAN — Nivel 12 Desbloqueado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- LOADING SCREEN -->
+    <div id="loader" class="loader">
+        <div class="loader-content">
+            <div class="loader-diamond"></div>
+            <p class="loader-text pixel-text">CARGANDO AVENTURA...</p>
+            <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- FLOATING PIXEL PARTICLES -->
+    <div id="particles" class="particles-layer"></div>
+
+    <!-- HERO SECTION -->
+    <header id="hero" class="hero parallax">
+        <div class="hero-bg-layer layer-1"></div>
+        <div class="hero-bg-layer layer-2"></div>
+        <div class="hero-bg-layer layer-3"></div>
+        <div class="hero-stars"></div>
+
+        <div class="hero-content">
+            <div class="hero-top-glitch">
+                <span class="glitch-text pixel-text" data-text="FELIZ CUMPLEAÑOS">FELIZ CUMPLEAÑOS</span>
+            </div>
+
+            <h1 class="hero-title">
+                <span class="title-line pixel-text title-top">FABIO</span>
+                <span class="title-line pixel-text title-bottom">SEBASTIAN</span>
+            </h1>
+
+            <div class="level-badge">
+                <div class="level-ring"></div>
+                <div class="level-inner">
+                    <span class="level-num pixel-text">12</span>
+                    <span class="level-label pixel-text">LVL</span>
+                </div>
+                <div class="level-sparkles"></div>
+            </div>
+
+            <div class="achievement-toast">
+                <div class="ach-icon">⭐</div>
+                <div class="ach-text">
+                    <span class="ach-title pixel-text">¡LOGRO DESBLOQUEADO!</span>
+                    <span class="ach-desc">Nuevo Nivel Alcanzado</span>
+                </div>
+            </div>
+
+            <div class="xp-bar-container">
+                <div class="xp-label pixel-text">XP: 12 AÑOS DE EXPERIENCIA</div>
+                <div class="xp-bar">
+                    <div class="xp-fill"></div>
+                    <div class="xp-glow"></div>
+                </div>
+                <div class="xp-nodes">
+                    <span class="xp-node done">1</span><span class="xp-node done">2</span><span class="xp-node done">3</span><span class="xp-node done">4</span>
+                    <span class="xp-node done">5</span><span class="xp-node done">6</span><span class="xp-node done">7</span><span class="xp-node done">8</span>
+                    <span class="xp-node done">9</span><span class="xp-node done">10</span><span class="xp-node done">11</span><span class="xp-node current">12</span>
+                </div>
+            </div>
+
+            <p class="hero-subtitle">¡Un día tan épico como una partida de Minecraft y tan espectacular como un gol de Messi!</p>
+            <button id="start-btn" class="minecraft-btn">
+                <span class="btn-text pixel-text">EMPEZAR AVENTURA</span>
+                <span class="btn-shine"></span>
+                <span class="btn-glow"></span>
+            </button>
+            <div class="scroll-hint pixel-text">▼ SCROLL ▼</div>
+        </div>
+    </header>
+
+    <!-- STATS BAR -->
+    <section id="stats" class="stats-bar reveal">
+        <div class="stat">
+            <div class="stat-icon">🗡️</div>
+            <div class="stat-info">
+                <span class="stat-val pixel-text counter" data-target="12">0</span>
+                <span class="stat-label">Años</span>
+            </div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">💎</div>
+            <div class="stat-info">
+                <span class="stat-val pixel-text counter" data-target="4380">0</span>
+                <span class="stat-label">Días</span>
+            </div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-info">
+                <span class="stat-val pixel-text counter" data-target="100">0</span>
+                <span class="stat-label">Energía</span>
+            </div>
+        </div>
+        <div class="stat">
+            <div class="stat-icon">🧱</div>
+            <div class="stat-info">
+                <span class="stat-val pixel-text counter" data-target="999">0</span>
+                <span class="stat-label">Mundos</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUESTS SECTION -->
+    <section id="quests" class="quests-section">
+        <h2 class="section-title pixel-text reveal">
+            <span class="title-icon">📜</span>
+            TUS MISIONES FAVORITAS
+            <span class="title-icon">📜</span>
+        </h2>
+        <div class="cards-container">
+            <div class="quest-card minecraft-card reveal">
+                <div class="card-img-wrapper">
+                    <img src="assets/img/minecraft_bg.png" alt="Minecraft" class="card-img">
+                    <div class="card-overlay">
+                        <div class="card-difficulty">
+                            <span class="diff-star">★</span>
+                            <span class="diff-star">★</span>
+                            <span class="diff-star">★</span>
+                            <span class="diff-star">★</span>
+                            <span class="diff-star">★</span>
+                        </div>
+                        <span class="difficulty-label pixel-text">DIFICULTAD: EXTREMA</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-icon-row">
+                        <div class="card-pixel-icon">⛏️</div>
+                        <div class="card-pixel-icon">🗡️</div>
+                        <div class="card-pixel-icon">🏰</div>
+                    </div>
+                    <h3 class="card-title pixel-text">MINECRAFT</h3>
+                    <p class="card-desc">¡Sigue construyendo mundos increíbles, sobreviviendo a los creepers y creando lo imposible bloque por bloque!</p>
+                    <div class="card-rewards">
+                        <span class="reward-badge">+500 XP</span>
+                        <span class="reward-badge">+50 💎</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quest-card messi-card reveal">
+                <div class="card-img-wrapper">
+                    <img src="assets/img/messi.png" alt="Messi" class="card-img">
+                    <div class="card-overlay">
+                        <div class="card-difficulty">
+                            <span class="diff-star gold">★</span>
+                            <span class="diff-star gold">★</span>
+                            <span class="diff-star gold">★</span>
+                            <span class="diff-star gold">★</span>
+                            <span class="diff-star gold">★</span>
+                        </div>
+                        <span class="difficulty-label pixel-text">DIFICULTAD: LEGENDARIA</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="card-icon-row">
+                        <div class="card-pixel-icon">⚽</div>
+                        <div class="card-pixel-icon">🏆</div>
+                        <div class="card-pixel-icon">🇦🇷</div>
+                    </div>
+                    <h3 class="card-title pixel-text">FÚTBOL & MESSI</h3>
+                    <p class="card-desc">¡El 10 eterno en la cancha! Sigue la pasión, nunca dejes de gambetear obstáculos y mete goles en cada partido de la vida.</p>
+                    <div class="card-rewards">
+                        <span class="reward-badge">+500 XP</span>
+                        <span class="reward-badge">+10 ⚽</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS TREE -->
+    <section id="skills" class="skills-section reveal">
+        <h2 class="section-title pixel-text reveal">
+            <span class="title-icon">🌟</span>
+            ÁRBOL DE HABILIDADES
+            <span class="title-icon">🌟</span>
+        </h2>
+        <div class="skill-nodes">
+            <div class="skill-node reveal">
+                <div class="skill-icon">🧠</div>
+                <div class="skill-name pixel-text">Creatividad</div>
+                <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+            </div>
+            <div class="skill-node reveal">
+                <div class="skill-icon">⚡</div>
+                <div class="skill-name pixel-text">Energía</div>
+                <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+            </div>
+            <div class="skill-node reveal">
+                <div class="skill-icon">🎮</div>
+                <div class="skill-name pixel-text">Gaming</div>
+                <div class="skill-bar"><div class="skill-fill" style="width:99%"></div></div>
+            </div>
+            <div class="skill-node reveal">
+                <div class="skill-icon">⚽</div>
+                <div class="skill-name pixel-text">Fútbol</div>
+                <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+            </div>
+            <div class="skill-node reveal">
+                <div class="skill-icon">😄</div>
+                <div class="skill-name pixel-text">Alegría</div>
+                <div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="gallery-section">
+        <h2 class="section-title pixel-text reveal">
+            <span class="title-icon">📸</span>
+            12 AÑOS DE AVENTURAS
+            <span class="title-icon">📸</span>
+        </h2>
+        <div class="photo-grid">
+            <div class="photo-item reveal">
+                <img src="assets/img/photo1.jpg" alt="Fabio 1">
+                <div class="photo-frame"></div>
+                <div class="photo-date pixel-text">MEMORIA #1</div>
+            </div>
+            <div class="photo-item reveal">
+                <img src="assets/img/photo2.jpg" alt="Fabio 2">
+                <div class="photo-frame"></div>
+                <div class="photo-date pixel-text">MEMORIA #2</div>
+            </div>
+            <div class="photo-item reveal">
+                <img src="assets/img/photo3.png" alt="Fabio 3">
+                <div class="photo-frame"></div>
+                <div class="photo-date pixel-text">MEMORIA #3</div>
+            </div>
+            <div class="photo-item reveal">
+                <img src="assets/img/photo4.png" alt="Fabio 4">
+                <div class="photo-frame"></div>
+                <div class="photo-date pixel-text">MEMORIA #4</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIAL MESSAGE -->
+    <section id="message" class="message-section reveal">
+        <div class="message-box">
+            <div class="msg-avatar-wrapper">
+                <div class="msg-avatar-ring"></div>
+                <img src="assets/img/fabio_avatar.png" alt="Fabio" class="msg-avatar">
+            </div>
+            <div class="msg-crown">👑</div>
+            <h2 class="msg-title pixel-text">MENSAJE LEGENDARIO</h2>
+            <div class="msg-text typing-container">
+                <p id="typing-text"></p>
+                <span class="typing-cursor">|</span>
+            </div>
+            <div class="msg-signature">
+                <span class="sig-line"></span>
+                <span class="sig-text">Con todo el ❤️ del mundo</span>
+                <span class="sig-line"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section id="finale" class="finale-section">
+        <div class="finale-content reveal">
+            <div class="finale-fireworks">🎆🎉🎊🎂🎆</div>
+            <h2 class="finale-title pixel-text">¡QUE EMPIECE LA FIESTA!</h2>
+            <p class="finale-sub">Fabio, 12 años, un universo de posibilidades. Hoy el mundo es tuyo.</p>
+            <button id="final-confetti" class="minecraft-btn big-btn">
+                <span class="btn-text pixel-text">🎉 ¡MÁS CONFETI! 🎉</span>
+            </button>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text pixel-text">Hecho con ❤️ · Bloques · Goles y Magia para <span class="footer-name">FABIO</span></p>
+            <p class="footer-sub">© 2026 — Un Nivel Legendario</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+:root {
+    --mc-green: #4CAF50;
+    --mc-dark-green: #388E3C;
+    --mc-dirt: #5D4037;
+    --ar-blue: #43A1D5;
+    --ar-light: #74B9FF;
+    --text-color: #2D3436;
+    --bg-color: #F5F6FA;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+.pixel-text {
+    font-family: 'Press Start 2P', cursive;
+    line-height: 1.5;
+}
+
+/* Animations */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+.bounce { animation: bounce 3s infinite ease-in-out; }
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../assets/img/minecraft_bg.png') center/cover no-repeat fixed;
+    color: white;
+    padding: 20px;
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow: 4px 4px 0px var(--mc-dark-green);
+}
+
+.hero .highlight {
+    color: var(--ar-light);
+    text-shadow: 4px 4px 0px #0984e3;
+}
+
+.age-badge {
+    display: inline-block;
+    background: url('../assets/img/cake.png') center/cover no-repeat;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid white;
+    margin: 20px auto;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.age-badge span {
+    position: absolute;
+    bottom: -15px;
+    right: -15px;
+    background: var(--mc-green);
+    color: white;
+    font-family: 'Press Start 2P', cursive;
+    padding: 15px 10px;
+    border-radius: 50%;
+    border: 3px solid white;
+    font-size: 1.5rem;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    line-height: 1.6;
+}
+
+.minecraft-btn {
+    font-family: 'Press Start 2P', cursive;
+    background-color: var(--mc-green);
+    color: white;
+    border: 4px solid #fff;
+    padding: 15px 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: inset -4px -4px 0px rgba(0,0,0,0.3);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.minecraft-btn:active {
+    transform: translateY(4px);
+    box-shadow: inset -2px -2px 0px rgba(0,0,0,0.3);
+}
+
+.minecraft-btn:hover {
+    background-color: var(--mc-dark-green);
+}
+
+/* Main Content */
+.hidden { display: none; }
+
+section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+    color: var(--mc-dirt);
+}
+
+/* Cards */
+.cards-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.hobby-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    width: 350px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.hobby-card:hover {
+    transform: translateY(-10px);
+}
+
+.card-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 25px;
+    text-align: center;
+}
+
+.card-content h3 {
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.minecraft-card h3 { color: var(--mc-green); }
+.messi-card h3 { color: var(--ar-blue); }
+
+/* Gallery */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.photo-item {
+    border-radius: 15px;
+    overflow: hidden;
+    height: 300px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    border: 5px solid white;
+    transform: rotate(-2deg);
+    transition: transform 0.3s;
+}
+.photo-item:nth-child(even) {
+    transform: rotate(2deg);
+}
+.photo-item:hover {
+    transform: scale(1.05) rotate(0);
+    z-index: 10;
+}
+
+.photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Message Section */
+.message-section {
+    background: linear-gradient(135deg, var(--ar-light), var(--mc-green));
+    border-radius: 30px;
+    padding: 50px 20px;
+    color: white;
+    margin: 40px 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+.message-box {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.avatar-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid white;
+    margin-bottom: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.message-box h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+}
+
+.message-box p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: var(--mc-dirt);
+    color: white;
+    margin-top: 50px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 1.8rem; }
+    .subtitle { font-size: 1rem; }
+}
