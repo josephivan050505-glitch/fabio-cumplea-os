@@ -1,309 +1,244 @@
 // =============================================
-// FABIO SEBASTIAN — NIVEL 12 — Mobile-first JS
+// FABIO SEBASTIAN · NIVEL 12 · MINECRAFT EDITION
 // =============================================
-
 (function() {
-    'use strict';
+  'use strict';
 
-    // ===== UTILS =====
-    var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // ===== LOADER =====
+  var loader = document.getElementById('loader');
+  document.body.style.overflow = 'hidden';
+  var loaderTimer = setTimeout(function() { hideLoader(); }, 2800);
+  window.addEventListener('load', function() {
+    clearTimeout(loaderTimer);
+    setTimeout(hideLoader, 1600);
+  });
+  function hideLoader() {
+    if (!loader) return;
+    loader.classList.add('hidden');
+    document.body.style.overflow = '';
+    spawnOrbs();
+  }
 
-    // ===== LOADER =====
-    var loader = document.getElementById('loader');
-    document.body.style.overflow = 'hidden';
-
-    function hideLoader() {
-        if (!loader) return;
-        loader.classList.add('hidden');
-        document.body.style.overflow = '';
-        // Launch hero confetti after loader
-        setTimeout(launchHeroConfetti, 400);
+  // ===== XP ORBS =====
+  var orbsContainer = document.getElementById('xp-orbs');
+  var orbColors = ['#80FF20', '#FFE020', '#5EEAD4', '#7EC850', '#74B9FF', '#FFB800'];
+  function spawnOrbs() {
+    if (!orbsContainer) return;
+    for (var i = 0; i < 16; i++) {
+      (function(idx) {
+        setTimeout(function() { createOrb(); }, idx * 200);
+      })(i);
     }
+    setInterval(function() {
+      if (document.hidden) return;
+      createOrb();
+      if (Math.random() > 0.55) createOrb();
+    }, 900);
+  }
+  function createOrb() {
+    if (!orbsContainer) return;
+    var orb = document.createElement('div');
+    orb.className = 'xp-orb';
+    orb.style.left = Math.random() * 95 + '%';
+    orb.style.width = orb.style.height = (6 + Math.random() * 14) + 'px';
+    orb.style.animationDuration = (5 + Math.random() * 10) + 's';
+    orb.style.color = orbColors[Math.floor(Math.random() * orbColors.length)];
+    orb.style.borderRadius = Math.random() > 0.5 ? '2px' : '50%';
+    orbsContainer.appendChild(orb);
+    orb.addEventListener('animationend', function() { orb.remove(); });
+  }
 
-    // Fallback: hide after 3s even if images haven't loaded
-    var loaderTimeout = setTimeout(hideLoader, 3000);
-    window.addEventListener('load', function() {
-        clearTimeout(loaderTimeout);
-        setTimeout(hideLoader, 1800);
+  // ===== PROGRESS BAR =====
+  var xpFill = document.getElementById('xp-fill');
+  window.addEventListener('scroll', function() {
+    if (!xpFill) return;
+    var pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    xpFill.style.width = Math.min(pct, 100) + '%';
+  }, { passive: true });
+
+  // ===== SCROLL REVEAL =====
+  var revealEls = document.querySelectorAll('.reveal');
+  var revealObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var i = parseInt(getComputedStyle(entry.target).getPropertyValue('--i') || '0');
+        setTimeout(function() { entry.target.classList.add('visible'); }, i * 90);
+        // Trigger stat fills
+        var fills = entry.target.querySelectorAll('.stat-fill');
+        fills.forEach(function(f) {
+          var w = f.getAttribute('data-w');
+          if (w) f.style.width = w + '%';
+        });
+        revealObs.unobserve(entry.target);
+      }
     });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  revealEls.forEach(function(el) { revealObs.observe(el); });
 
-    // ===== HERO CONFETTI (small burst when page appears) =====
-    function launchHeroConfetti() {
-        if (typeof confetti === 'undefined') return;
-        try {
-            confetti({
-                particleCount: 40,
-                spread: 70,
-                colors: ['#FFB800', '#5EEAD4', '#74B9FF', '#FF5E3A'],
-                origin: { x: 0.5, y: 0.65 },
-                startVelocity: 45,
-                ticks: 80,
-                decay: 0.92,
-                scalar: 0.8
-            });
-        } catch(e) {}
-    }
-
-    // ===== MEGA CONFETTI =====
-    function launchMegaConfetti() {
-        if (typeof confetti === 'undefined') return;
-        var colors = ['#FFB800', '#5EEAD4', '#74B9FF', '#FF5E3A', '#4CAF50', '#FFD700', '#fff'];
-
-        // Left burst
-        confetti({ particleCount: 60, spread: 80, colors: colors, origin: { x: 0.15, y: 0.5 }, startVelocity: 55, ticks: 120, decay: 0.92 });
-        // Right burst
-        confetti({ particleCount: 60, spread: 80, colors: colors, origin: { x: 0.85, y: 0.5 }, startVelocity: 55, ticks: 120, decay: 0.92 });
-        // Center burst
-        setTimeout(function() {
-            confetti({ particleCount: 80, spread: 140, colors: colors, origin: { x: 0.5, y: 0.4 }, startVelocity: 70, ticks: 100, decay: 0.9, scalar: 1.2 });
-        }, 200);
-        // Minecraft squares
-        setTimeout(function() {
-            confetti({ particleCount: 30, spread: 360, colors: ['#4CAF50', '#2E7D32', '#5D4037', '#7EC850'], origin: { x: 0.5, y: 0.3 }, startVelocity: 40, ticks: 80, shapes: ['square'], scalar: 1.5 });
-        }, 500);
-    }
-
-    // ===== SCROLL PROGRESS BAR =====
-    var progressFill = document.getElementById('progress-fill');
-    function updateProgress() {
-        if (!progressFill) return;
-        var scrollTop = window.scrollY || window.pageYOffset;
-        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-        progressFill.style.width = pct + '%';
-    }
-    window.addEventListener('scroll', updateProgress, { passive: true });
-
-    // ===== SCROLL REVEAL (Intersection Observer) =====
-    var revealEls = document.querySelectorAll('.reveal');
-    var revealObs = new IntersectionObserver(function(entries) {
-        entries.forEach(function(entry) {
-            if (entry.isIntersecting) {
-                var delay = parseInt(getComputedStyle(entry.target).getPropertyValue('--i') || '0') * 100;
-                setTimeout(function() {
-                    entry.target.classList.add('visible');
-                }, delay);
-
-                // Trigger skill bar fill animations
-                var skillFills = entry.target.querySelectorAll('.skill-fill');
-                skillFills.forEach(function(fill) {
-                    var w = fill.getAttribute('data-w');
-                    if (w) {
-                        fill.style.width = w + '%';
-                    }
-                });
-
-                revealObs.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
-
-    revealEls.forEach(function(el) { revealObs.observe(el); });
-
-    // ===== START BUTTON =====
-    var startBtn = document.getElementById('start-btn');
-    if (startBtn) {
-        startBtn.addEventListener('click', function() {
-            var bgMusic = document.getElementById('bg-music');
-            var flashOverlay = document.getElementById('flash-overlay');
-
-            // Play music (Smooth Intro)
-            if (bgMusic) {
-                bgMusic.volume = 0.6;
-                bgMusic.play().catch(function(e){ console.log("Auto-play blocked", e); });
-            }
-
-            launchMegaConfetti();
-            startBtn.style.transform = 'scale(1.1)';
-            startBtn.style.transition = 'transform 0.15s';
-            setTimeout(function() {
-                startBtn.style.transform = '';
-                startBtn.style.opacity = '0.5';
-                startBtn.style.pointerEvents = 'none';
-            }, 200);
-
-            // Hide scroll cue
-            var cue = document.getElementById('scroll-cue');
-            if (cue) cue.style.opacity = '0';
-
-            // Scroll down
-            var timeline = document.getElementById('timeline');
-            if (timeline) {
-                setTimeout(function() {
-                    timeline.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }, 100);
-            }
-        });
-    }
-
-    // ===== SCROLL CUE =====
-    var scrollCue = document.getElementById('scroll-cue');
-    if (scrollCue) {
-        scrollCue.addEventListener('click', function() {
-            var timeline = document.getElementById('timeline');
-            if (timeline) timeline.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-    }
-
-    // ===== FLIP CARDS (tap to flip on mobile, hover on desktop) =====
-    var flipCards = document.querySelectorAll('.flip-card');
-    flipCards.forEach(function(card) {
-        card.addEventListener('click', function(e) {
-            // Only toggle if not already handling hover
-            e.preventDefault();
-            card.classList.toggle('flipped');
-        });
+  // ===== START BUTTON =====
+  var startBtn = document.getElementById('start-btn');
+  if (startBtn) {
+    startBtn.addEventListener('click', function() {
+      megaConfetti();
+      var scrollCue = document.getElementById('hero-scroll');
+      if (scrollCue) scrollCue.style.opacity = '0';
+      var chest = document.getElementById('chest');
+      setTimeout(function() { if (chest) chest.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 200);
     });
+  }
 
-    // ===== CAROUSEL DOTS =====
-    var carousel = document.getElementById('carousel');
-    var dots = document.querySelectorAll('#carousel-dots .dot');
-
-    if (carousel && dots.length) {
-        // Update active dot on scroll
-        var carouselObs = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
-                    var idx = Array.prototype.indexOf.call(carousel.children, entry.target);
-                    dots.forEach(function(d, i) {
-                        d.classList.toggle('active', i === idx);
-                    });
-                }
-            });
-        }, { root: carousel, threshold: 0.6 });
-
-        Array.prototype.forEach.call(carousel.children, function(child) {
-            carouselObs.observe(child);
-        });
-
-        // Click dot to scroll
-        dots.forEach(function(dot) {
-            dot.addEventListener('click', function() {
-                var idx = parseInt(dot.getAttribute('data-idx'));
-                var target = carousel.children[idx];
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-                }
-            });
-        });
+  // ===== HERO SCROLL HINT =====
+  var scrollCue = document.getElementById('hero-scroll');
+  var scrollCueHidden = false;
+  if (scrollCue) {
+    scrollCue.addEventListener('click', function() {
+      var chest = document.getElementById('chest');
+      if (chest) chest.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  }
+  window.addEventListener('scroll', function() {
+    if (scrollCue && !scrollCueHidden && window.scrollY > 60) {
+      scrollCueHidden = true; scrollCue.style.opacity = '0'; scrollCue.style.transition = 'opacity .4s';
     }
+  }, { passive: true });
 
-    // ===== SEALED LETTER =====
-    var envelope = document.getElementById('envelope');
-    var letterReveal = document.getElementById('letter-reveal');
-    var envelopeCard = document.getElementById('envelope-card');
-    var letterOpened = false;
-    var typingText = document.getElementById('typed-letter');
-    var fullMessage = 'Fabio, hoy cumples 12 años y estás creciendo súper rápido. Eres un campeón, un chico increíble lleno de energía y creatividad. Espero que este nuevo año esté lleno de victorias, de nuevas construcciones en Minecraft y de partidos inolvidables. ¡Te quiero mucho, disfruta tu día al máximo!';
-
-    function openEnvelope() {
-        if (letterOpened) return;
-        letterOpened = true;
-
-        if (envelopeCard) {
-            envelopeCard.classList.add('opened');
-            envelopeCard.style.transition = 'transform 0.5s, opacity 0.5s';
-            envelopeCard.style.transform = 'translateY(-20px) scale(0.95)';
-            envelopeCard.style.opacity = '0.5';
+  // ===== CHEST OPEN =====
+  var chestWrapper = document.getElementById('chest-wrapper');
+  var chestObj = document.getElementById('chest-obj');
+  var chestOpened = false;
+  if (chestWrapper && chestObj) {
+    chestWrapper.addEventListener('click', function() {
+      if (chestOpened) return;
+      chestOpened = true;
+      chestObj.classList.add('opened');
+      // Golden confetti
+      setTimeout(function() {
+        if (typeof confetti !== 'undefined') {
+          confetti({ particleCount: 80, spread: 100, colors: ['#FFD700','#FFE020','#5EEAD4','#fff'], origin: { x: 0.5, y: 0.4 }, startVelocity: 55, ticks: 100, decay: 0.92, scalar: 1.1 });
         }
+      }, 500);
+      // Extra sparkly burst
+      setTimeout(function() {
+        if (typeof confetti !== 'undefined') {
+          confetti({ particleCount: 40, spread: 50, colors: ['#FFD700','#80FF20'], origin: { x: 0.5, y: 0.45 }, startVelocity: 35, ticks: 60, decay: 0.9, scalar: 0.7 });
+        }
+      }, 900);
+    });
+  }
 
+  // ===== BOOK OPEN + TYPING =====
+  var mcBook = document.getElementById('mc-book');
+  var bookOpened = false;
+  var typedBook = document.getElementById('typed-book');
+  var bookMsg = 'Fabio, hoy cumples 12 años. Eres un campeón lleno de energía y creatividad. Que este nuevo año esté lleno de victorias, nuevas construcciones en Minecraft y partidos inolvidables. ¡Te quiero mucho, disfruta tu día al máximo!';
+
+  function openBook() {
+    if (bookOpened || !mcBook) return;
+    bookOpened = true;
+    mcBook.classList.add('opened');
+    // Hide cover after animation
+    var cover = document.getElementById('book-cover');
+    if (cover) {
+      cover.style.transition = 'opacity .4s';
+      cover.style.opacity = '0';
+    }
+    // Typing
+    setTimeout(function() {
+      typeBook(bookMsg, typedBook, 0);
+    }, 500);
+    // Small confetti
+    setTimeout(function() {
+      if (typeof confetti !== 'undefined') {
+        confetti({ particleCount: 30, spread: 50, colors: ['#FFD700','#5EEAD4'], origin: { x: 0.5, y: 0.6 }, startVelocity: 30, ticks: 50, scalar: 0.6 });
+      }
+    }, 600);
+  }
+  function typeBook(text, el, i) {
+    if (!el) return;
+    if (i < text.length) {
+      el.textContent += text.charAt(i);
+      setTimeout(function() { typeBook(text, el, i + 1); }, 22 + Math.random() * 10);
+    }
+  }
+  if (mcBook) {
+    mcBook.addEventListener('click', openBook);
+  }
+
+  // ===== CREEPER EXPLOSION =====
+  var creeperBtn = document.getElementById('creeper-btn');
+  var creeperBoom = document.getElementById('creeper-boom');
+  if (creeperBtn) {
+    creeperBtn.addEventListener('click', function() {
+      // Flash overlay
+      if (creeperBoom) {
+        creeperBoom.classList.add('active');
+        setTimeout(function() { creeperBoom.classList.remove('active'); }, 600);
+      }
+      // Body shake
+      document.body.classList.add('shake');
+      setTimeout(function() { document.body.classList.remove('shake'); }, 500);
+      // Mega confetti (green/black)
+      if (typeof confetti !== 'undefined') {
+        confetti({ particleCount: 120, spread: 140, colors: ['#7EC850','#4C9F32','#3A7D24','#1A1A2E','#FFB800','#fff'], origin: { x: 0.5, y: 0.5 }, startVelocity: 65, ticks: 100, decay: 0.9, scalar: 1.3 });
         setTimeout(function() {
-            if (envelopeCard) envelopeCard.style.display = 'none';
-            if (letterReveal) letterReveal.classList.add('open');
-            // Start typing after letter opens
-            setTimeout(function() {
-                typeText(fullMessage, typingText, 0);
-            }, 400);
-
-            // Small confetti burst
-            if (typeof confetti !== 'undefined') {
-                try {
-                    confetti({ particleCount: 30, spread: 60, colors: ['#FFB800','#5EEAD4','#fff'], origin: { x: 0.5, y: 0.5 }, startVelocity: 30, ticks: 60 });
-                } catch(e) {}
-            }
+          confetti({ particleCount: 60, spread: 100, colors: ['#7EC850','#1A1A2E'], origin: { x: 0.5, y: 0.4 }, startVelocity: 50, ticks: 60, shapes: ['square'], scalar: 1.8 });
+        }, 250);
+        setTimeout(function() {
+          confetti({ particleCount: 40, spread: 80, colors: ['#FF5E3A','#FFB800','#fff'], origin: { x: 0.5, y: 0.3 }, startVelocity: 40, ticks: 50, scalar: 0.8 });
         }, 500);
-    }
+      }
+    });
+  }
 
-    function typeText(text, el, i) {
-        if (!el) return;
-        if (i < text.length) {
-            el.textContent += text.charAt(i);
-            var speed = isMobile ? 22 : 28;
-            setTimeout(function() { typeText(text, el, i + 1); }, speed + Math.random() * 12);
-        } else {
-            // Remove cursor
-            var cursor = el.parentElement && el.parentElement.querySelector('.typing-cursor');
-            if (cursor) {
-                setTimeout(function() { cursor.style.opacity = '0'; }, 1500);
-            }
-        }
-    }
-
-    if (envelopeCard) {
-        envelopeCard.addEventListener('click', openEnvelope);
-    }
-
-    // ===== FINAL CONFETTI BUTTON =====
-    var confettiBtn = document.getElementById('confetti-btn');
-    if (confettiBtn) {
-        confettiBtn.addEventListener('click', function() {
-            launchMegaConfetti();
-            // Extra bursts
-            setTimeout(function() {
-                if (typeof confetti !== 'undefined') {
-                    try {
-                        confetti({ particleCount: 100, spread: 160, colors: ['#FFB800','#5EEAD4','#74B9FF','#FF5E3A','#4CAF50'], origin: { x: 0.5, y: 0.4 }, startVelocity: 70, ticks: 100, scalar: 1.3 });
-                    } catch(e) {}
-                }
-            }, 300);
-        });
-    }
-
-    // ===== PARALLAX (gyroscope on mobile, mouse on desktop) =====
-    var hero = document.getElementById('hero');
-    var heroContent = hero ? hero.querySelector('.hero-content') : null;
-
-    if (heroContent && !prefersReduced) {
-        if (isMobile && window.DeviceOrientationEvent) {
-            // Gyroscope parallax on mobile
-            window.addEventListener('deviceorientation', function(e) {
-                var x = (e.gamma || 0) / 45; // -1 to 1
-                var y = (e.beta || 0 - 45) / 45; // -1 to 1
-                x = Math.max(-1, Math.min(1, x));
-                y = Math.max(-1, Math.min(1, y));
-                heroContent.style.transform = 'translate(' + (x * 8) + 'px, ' + (y * 4) + 'px)';
-            }, { passive: true });
-        } else {
-            // Mouse parallax on desktop
-            document.addEventListener('mousemove', function(e) {
-                if (!hero) return;
-                var rect = hero.getBoundingClientRect();
-                if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-                var x = (e.clientX - rect.left) / rect.width - 0.5;
-                var y = (e.clientY - rect.top) / rect.height - 0.5;
-                heroContent.style.transform = 'translate(' + (x * 10) + 'px, ' + (y * 8) + 'px)';
-                heroContent.style.transition = 'transform 0.15s ease-out';
-            });
-        }
-    }
-
-    // ===== HIDE SCROLL CUE ON SCROLL =====
-    var scrollCueEl = document.getElementById('scroll-cue');
-    var scrollCueHidden = false;
-    window.addEventListener('scroll', function() {
-        if (scrollCueEl && !scrollCueHidden && window.scrollY > 100) {
-            scrollCueHidden = true;
-            scrollCueEl.style.opacity = '0';
-            scrollCueEl.style.transition = 'opacity 0.5s';
-        }
+  // ===== CAROUSEL DOTS =====
+  var carousel = document.getElementById('mem-carousel');
+  var dotsContainer = document.getElementById('carousel-dots');
+  if (carousel && dotsContainer) {
+    var cards = carousel.querySelectorAll('.mem-card');
+    cards.forEach(function(_, i) {
+      var dot = document.createElement('button');
+      dot.className = i === 0 ? 'active' : '';
+      dot.setAttribute('data-idx', i);
+      dot.setAttribute('aria-label', 'Foto ' + (i + 1));
+      dot.addEventListener('click', function() {
+        var target = carousel.children[i];
+        if (target) target.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+      });
+      dotsContainer.appendChild(dot);
+    });
+    // Update active dot on scroll
+    carousel.addEventListener('scroll', function() {
+      var dots = dotsContainer.querySelectorAll('button');
+      var scrollLeft = carousel.scrollLeft;
+      var w = carousel.offsetWidth;
+      var idx = Math.round(scrollLeft / w);
+      dots.forEach(function(d, i) { d.classList.toggle('active', i === idx); });
     }, { passive: true });
+  }
 
-    // ===== INITIAL PROGRESS =====
-    updateProgress();
+  // ===== UTILITY: MEGA CONFETTI =====
+  function megaConfetti() {
+    if (typeof confetti === 'undefined') return;
+    var cols = ['#7EC850','#FFB800','#5EEAD4','#74B9FF','#FF5E3A','#FFD700','#fff'];
+    confetti({ particleCount: 70, spread: 80, colors: cols, origin: { x: 0.2, y: 0.55 }, startVelocity: 50, ticks: 100, decay: 0.92 });
+    confetti({ particleCount: 70, spread: 80, colors: cols, origin: { x: 0.8, y: 0.55 }, startVelocity: 50, ticks: 100, decay: 0.92 });
+    setTimeout(function() { confetti({ particleCount: 60, spread: 120, colors: cols, origin: { x: 0.5, y: 0.45 }, startVelocity: 60, ticks: 90, scalar: 1.1 }); }, 250);
+  }
 
-    // ===== DEBUG =====
-    console.log('%c🎮 NIVEL 12 DESBLOQUEADO — FABIO SEBASTIAN', 'font-size:16px;font-weight:bold;color:#FFB800;');
-    console.log('%c¡Feliz cumpleaños, campeón! ⚽⛏️🏆', 'font-size:12px;color:#5EEAD4;');
+  // ===== DEVICE ORIENTATION PARALLAX =====
+  var heroContent = document.querySelector('.hero-content');
+  if (heroContent && window.DeviceOrientationEvent) {
+    window.addEventListener('deviceorientation', function(e) {
+      var x = Math.max(-1, Math.min(1, (e.gamma || 0) / 45));
+      var y = Math.max(-1, Math.min(1, ((e.beta || 0) - 45) / 45));
+      heroContent.style.transform = 'translate(' + (x * 6) + 'px, ' + (y * 3) + 'px)';
+    }, { passive: true });
+  }
+
+  // ===== CONSOLE EASTER EGG =====
+  console.log('%c⛏️ %cFABIO SEBASTIAN — ¡NIVEL 12 DESBLOQUEADO! %c⛏️',
+    'font-size:18px;','font-size:18px;font-weight:bold;color:#FFD700;','font-size:18px;');
+  console.log('%c🎮 Feliz cumpleaños, campeón. A seguir construyendo mundos épicos. ⚽🏆',
+    'font-size:11px;color:#5EEAD4;');
 
 })();

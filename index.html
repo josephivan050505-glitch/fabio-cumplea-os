@@ -1,337 +1,199 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-    <title>FABIO — Nivel 12</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <!-- MINECRAFT CLOUDS -->
-    <div class="mc-clouds-container" aria-hidden="true">
-        <div class="mc-cloud" style="width: 120px; height: 40px; top: 10%; animation-duration: 40s;"></div>
-        <div class="mc-cloud" style="width: 200px; height: 60px; top: 25%; animation-duration: 60s; animation-delay: -10s;"></div>
-        <div class="mc-cloud" style="width: 80px; height: 30px; top: 5%; animation-duration: 35s; animation-delay: -20s;"></div>
-        <div class="mc-cloud" style="width: 160px; height: 50px; top: 35%; animation-duration: 55s; animation-delay: -5s;"></div>
+<!doctype html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>FABIO · NIVEL 12</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"></head><body>
+
+<!-- SCROLL PROGRESS -->
+<div class="xp-progress"><div class="xp-progress-fill" id="xp-fill"></div></div>
+
+<!-- XP ORBS BG -->
+<div class="xp-orbs" id="xp-orbs" aria-hidden="true"></div>
+
+<!-- LOADER -->
+<div id="loader" class="loader">
+  <div class="loader-box">
+    <div class="loader-diamond"></div>
+    <div class="loader-label">CARGANDO MUNDO...</div>
+    <div class="loader-track"><div class="loader-bar"></div></div>
+  </div>
+</div>
+
+<!-- ====== HERO ====== -->
+<header id="hero" class="hero">
+  <div class="hero-bg-pixels"></div>
+  <div class="hero-content">
+    <div class="hero-lvl-badge" id="hero-badge">
+      <div class="lvl-ring lvl-r1"></div>
+      <div class="lvl-ring lvl-r2"></div>
+      <div class="lvl-face">
+        <span class="lvl-num">12</span>
+        <span class="lvl-tag">LVL</span>
+      </div>
     </div>
+    <h1 class="hero-name">
+      <span class="h-line">FABIO</span>
+      <span class="h-line h-accent">SEBASTIAN</span>
+    </h1>
+    <p class="hero-sub">Un día tan épico como una partida de Minecraft y tan espectacular como un gol de Messi</p>
+    <button id="start-btn" class="mc-btn">
+      <span class="mc-btn-text">EMPEZAR</span>
+    </button>
+  </div>
+  <div class="hero-scroll" id="hero-scroll">
+    <div class="scroll-arrow"></div>
+  </div>
+</header>
 
-    <!-- AUDIO TRACK -->
-    <audio id="bg-music" src="assets/audio/music.mp3" loop></audio>
-
-    <!-- SCROLL PROGRESS -->
-    <div id="progress" class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-
-    <!-- LOADER -->
-    <div id="loader" class="loader">
-        <div class="loader-stage">
-            <div class="loader-number pixel-text" id="loader-num">12</div>
-            <div class="loader-sub pixel-text">NIVEL DESBLOQUEADO</div>
-            <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+<!-- ====== CHEST ====== -->
+<section id="chest" class="section chest-section">
+  <h2 class="sec-title reveal">
+    <span class="title-deco">◆</span>¡TOCA EL COFRE!<span class="title-deco">◆</span>
+  </h2>
+  <div class="chest-wrapper reveal" id="chest-wrapper">
+    <div class="chest-click-hint">▼ TOCA ▼</div>
+    <div class="chest" id="chest-obj">
+      <div class="chest-lid">
+        <div class="chest-lid-top"></div>
+        <div class="chest-lid-face"></div>
+        <div class="chest-latch"></div>
+      </div>
+      <div class="chest-body">
+        <div class="chest-body-face"></div>
+        <div class="chest-body-bottom"></div>
+      </div>
+      <div class="chest-glow" id="chest-glow"></div>
+      <div class="chest-inside" id="chest-inside">
+        <div class="chest-content">
+          <div class="chest-sparkles">✦ ✦ ✦</div>
+          <span class="chest-msg-main">¡FELIZ CUMPLEAÑOS FABIO!</span>
+          <span class="chest-msg-sub">NIVEL 12 DESBLOQUEADO 🎮</span>
         </div>
+      </div>
     </div>
+  </div>
+</section>
 
-    <!-- CSS PARTICLES -->
-    <div class="particles" aria-hidden="true">
-        <span class="p" style="--i:0;--d:0s;--x:8%;--dur:10s">💎</span>
-        <span class="p" style="--i:1;--d:2s;--x:22%;--dur:12s">⭐</span>
-        <span class="p" style="--i:2;--d:4s;--x:40%;--dur:9s">⛏️</span>
-        <span class="p" style="--i:3;--d:1s;--x:58%;--dur:14s">⚽</span>
-        <span class="p" style="--i:4;--d:3s;--x:73%;--dur:11s">🏆</span>
-        <span class="p" style="--i:5;--d:5s;--x:88%;--dur:13s">🎮</span>
-        <span class="p" style="--i:6;--d:6s;--x:15%;--dur:10s">🧱</span>
-        <span class="p" style="--i:7;--d:7s;--x:65%;--dur:11s">🌟</span>
-        <span class="p" style="--i:8;--d:8s;--x:35%;--dur:12s">🔥</span>
-        <span class="p" style="--i:9;--d:2s;--x:80%;--dur:9s">🎯</span>
-        <span class="p" style="--i:10;--d:9s;--x:50%;--dur:14s">🍀</span>
-        <span class="p" style="--i:11;--d:4s;--x:5%;--dur:10s">🗡️</span>
+<!-- ====== INVENTORY ====== -->
+<section id="inventory" class="section">
+  <h2 class="sec-title reveal">
+    <span class="title-deco">◆</span>INVENTARIO<span class="title-deco">◆</span>
+  </h2>
+  <div class="inv-grid">
+    <!-- MINECRAFT SLOT -->
+    <div class="inv-slot reveal" id="slot-mc">
+      <div class="slot-border">
+        <div class="slot-inner">
+          <div class="slot-img-wrap">
+            <img src="assets/img/minecraft_bg.png" alt="Minecraft" loading="lazy">
+          </div>
+          <div class="slot-label-wrap">
+            <span class="slot-name">MINECRAFT</span>
+            <span class="slot-desc">Construye, sobrevive y crea lo imposible bloque por bloque. ¡Sigue explorando mundos!</span>
+          </div>
+          <div class="slot-stars">★★★★★</div>
+        </div>
+        <div class="slot-count">64</div>
+      </div>
     </div>
-
-    <!-- ==================== HERO ==================== -->
-    <header id="hero" class="hero">
-        <div class="hero-bg"></div>
-        <div class="hero-vignette"></div>
-        <div class="hero-content">
-            <div class="hero-badge" id="hero-badge">
-                <div class="badge-ring"></div>
-                <div class="badge-ring ring-2"></div>
-                <span class="badge-num pixel-text">12</span>
-                <span class="badge-lvl pixel-text">LVL</span>
-            </div>
-            <h1 class="hero-name">
-                <span class="name-line" style="--d:0">FABIO</span>
-                <span class="name-line accent" style="--d:1">SEBASTIAN</span>
-            </h1>
-            <p class="hero-tagline">¡Un día tan épico como una partida de Minecraft y tan espectacular como un gol de Messi!</p>
-            <button id="start-btn" class="cta-btn">
-                <span class="cta-text pixel-text">EMPEZAR AVENTURA</span>
-                <span class="cta-shine"></span>
-            </button>
+    <!-- MESSI SLOT -->
+    <div class="inv-slot reveal" id="slot-messi">
+      <div class="slot-border">
+        <div class="slot-inner">
+          <div class="slot-img-wrap">
+            <img src="assets/img/messi.png" alt="Messi" loading="lazy">
+          </div>
+          <div class="slot-label-wrap">
+            <span class="slot-name">FÚTBOL & MESSI</span>
+            <span class="slot-desc">El 10 eterno. Gambetea, patea y nunca dejes de meter goles en la vida.</span>
+          </div>
+          <div class="slot-stars gold">★★★★★</div>
         </div>
-        <div class="scroll-cue" id="scroll-cue">
-            <div class="scroll-pulse"></div>
-            <span class="pixel-text scroll-text">TOCA PARA EXPLORAR</span>
-        </div>
-    </header>
+        <div class="slot-count">10</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- ==================== TIMELINE ==================== -->
-    <section id="timeline" class="section">
-        <h2 class="section-heading pixel-text reveal">
-            <span class="heading-deco">◆</span>
-            TU HISTORIA
-            <span class="heading-deco">◆</span>
-        </h2>
-        <div class="timeline-track">
-            <div class="timeline-line-bar"></div>
-            <div class="tl-item reveal" style="--i:0">
-                <div class="tl-icon">👶</div>
-                <div class="tl-content">
-                    <span class="tl-year pixel-text">2014</span>
-                    <span class="tl-label">Nació un campeón</span>
-                </div>
-            </div>
-            <div class="tl-item reveal" style="--i:1">
-                <div class="tl-icon">🚶</div>
-                <div class="tl-content">
-                    <span class="tl-year pixel-text">2016</span>
-                    <span class="tl-label">Primeros pasos</span>
-                </div>
-            </div>
-            <div class="tl-item reveal" style="--i:2">
-                <div class="tl-icon">⚽</div>
-                <div class="tl-content">
-                    <span class="tl-year pixel-text">2018</span>
-                    <span class="tl-label">Primer gol</span>
-                </div>
-            </div>
-            <div class="tl-item reveal" style="--i:3">
-                <div class="tl-icon">⛏️</div>
-                <div class="tl-content">
-                    <span class="tl-year pixel-text">2020</span>
-                    <span class="tl-label">Descubrió Minecraft</span>
-                </div>
-            </div>
-            <div class="tl-item reveal highlight" style="--i:4">
-                <div class="tl-icon">🏆</div>
-                <div class="tl-content">
-                    <span class="tl-year pixel-text">HOY</span>
-                    <span class="tl-label">¡NIVEL 12 DESBLOQUEADO!</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- ====== SKILLS ====== -->
+<section id="skills" class="section">
+  <h2 class="sec-title reveal">
+    <span class="title-deco">◆</span>ESTADÍSTICAS<span class="title-deco">◆</span>
+  </h2>
+  <div class="stats-container">
+    <div class="stat-row reveal" style="--i:0"><span class="stat-icon">🧠</span><div class="stat-info"><div class="stat-header"><span class="stat-name">CREATIVIDAD</span><span class="stat-val">95%</span></div><div class="stat-track"><div class="stat-fill" data-w="95"></div></div></div></div>
+    <div class="stat-row reveal" style="--i:1"><span class="stat-icon">⚡</span><div class="stat-info"><div class="stat-header"><span class="stat-name">ENERGÍA</span><span class="stat-val">90%</span></div><div class="stat-track"><div class="stat-fill" data-w="90"></div></div></div></div>
+    <div class="stat-row reveal" style="--i:2"><span class="stat-icon">🎮</span><div class="stat-info"><div class="stat-header"><span class="stat-name">GAMING</span><span class="stat-val">99%</span></div><div class="stat-track"><div class="stat-fill" data-w="99"></div></div></div></div>
+    <div class="stat-row reveal" style="--i:3"><span class="stat-icon">⚽</span><div class="stat-info"><div class="stat-header"><span class="stat-name">FÚTBOL</span><span class="stat-val">88%</span></div><div class="stat-track"><div class="stat-fill" data-w="88"></div></div></div></div>
+    <div class="stat-row reveal" style="--i:4"><span class="stat-icon">😄</span><div class="stat-info"><div class="stat-header"><span class="stat-name">ALEGRÍA</span><span class="stat-val mx">100%</span></div><div class="stat-track"><div class="stat-fill mx-fill" data-w="100"></div></div></div></div>
+  </div>
+</section>
 
-    <!-- ==================== QUESTS (FLIP CARDS) ==================== -->
-    <section id="quests" class="section">
-        <h2 class="section-heading pixel-text reveal">
-            <span class="heading-deco">◆</span>
-            MISIONES
-            <span class="heading-deco">◆</span>
-        </h2>
-        <div class="flip-grid">
-            <div class="flip-card reveal" id="card-mc">
-                <div class="flip-inner">
-                    <div class="flip-front mc-front">
-                        <img src="assets/img/minecraft_bg.png" alt="Minecraft" loading="lazy">
-                        <div class="flip-overlay">
-                            <span class="card-emoji">⛏️</span>
-                            <span class="card-title pixel-text">MINECRAFT</span>
-                            <span class="card-hint pixel-text">TOCA PARA VOLTEAR</span>
-                        </div>
-                    </div>
-                    <div class="flip-back mc-back">
-                        <span class="back-emoji">🏰</span>
-                        <h3 class="back-title pixel-text">MINECRAFT</h3>
-                        <p class="back-desc">¡A seguir construyendo mundos increíbles, sobreviviendo a los creepers y creando lo imposible bloque por bloque!</p>
-                        <div class="back-rewards">
-                            <span class="reward-pill">+500 XP</span>
-                            <span class="reward-pill">+50 💎</span>
-                        </div>
-                        <div class="back-stars">★★★★★</div>
-                    </div>
-                </div>
-            </div>
-            <div class="flip-card reveal" id="card-messi">
-                <div class="flip-inner">
-                    <div class="flip-front messi-front">
-                        <img src="assets/img/messi.png" alt="Fútbol y Messi" loading="lazy">
-                        <div class="flip-overlay">
-                            <span class="card-emoji">⚽</span>
-                            <span class="card-title pixel-text">FÚTBOL</span>
-                            <span class="card-hint pixel-text">TOCA PARA VOLTEAR</span>
-                        </div>
-                    </div>
-                    <div class="flip-back messi-back">
-                        <span class="back-emoji">🏆</span>
-                        <h3 class="back-title pixel-text">FÚTBOL & MESSI</h3>
-                        <p class="back-desc">¡El 10 eterno en la cancha! Sigue la pasión, nunca dejes de gambetear y mete goles en cada partido de la vida.</p>
-                        <div class="back-rewards">
-                            <span class="reward-pill">+500 XP</span>
-                            <span class="reward-pill">+10 ⚽</span>
-                        </div>
-                        <div class="back-stars gold">★★★★★</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- ====== MEMORIES (Carousel) ====== -->
+<section id="memories" class="section">
+  <h2 class="sec-title reveal">
+    <span class="title-deco">◆</span>MEMORIAS<span class="title-deco">◆</span>
+  </h2>
+  <p class="sec-hint reveal">← Desliza →</p>
+  <div class="mem-carousel-wrap">
+    <div class="mem-carousel" id="mem-carousel">
+      <div class="mem-card reveal"><div class="polaroid"><img src="assets/img/photo1.jpg" alt="1" loading="lazy"><span class="pol-label">#1</span></div></div>
+      <div class="mem-card reveal"><div class="polaroid"><img src="assets/img/photo2.jpg" alt="2" loading="lazy"><span class="pol-label">#2</span></div></div>
+      <div class="mem-card reveal"><div class="polaroid"><img src="assets/img/photo3.png" alt="3" loading="lazy"><span class="pol-label">#3</span></div></div>
+      <div class="mem-card reveal"><div class="polaroid"><img src="assets/img/photo4.png" alt="4" loading="lazy"><span class="pol-label">#4</span></div></div>
+    </div>
+  </div>
+  <div class="carousel-dots" id="carousel-dots"></div>
+</section>
 
-    <!-- ==================== SKILLS ==================== -->
-    <section id="skills" class="section">
-        <h2 class="section-heading pixel-text reveal">
-            <span class="heading-deco">◆</span>
-            HABILIDADES
-            <span class="heading-deco">◆</span>
-        </h2>
-        <div class="skills-list">
-            <div class="skill-row reveal" style="--i:0">
-                <span class="skill-emoji">🧠</span>
-                <div class="skill-info">
-                    <div class="skill-header">
-                        <span class="skill-name pixel-text">CREATIVIDAD</span>
-                        <span class="skill-pct">95%</span>
-                    </div>
-                    <div class="skill-track"><div class="skill-fill" data-w="95"></div></div>
-                </div>
-            </div>
-            <div class="skill-row reveal" style="--i:1">
-                <span class="skill-emoji">⚡</span>
-                <div class="skill-info">
-                    <div class="skill-header">
-                        <span class="skill-name pixel-text">ENERGÍA</span>
-                        <span class="skill-pct">90%</span>
-                    </div>
-                    <div class="skill-track"><div class="skill-fill" data-w="90"></div></div>
-                </div>
-            </div>
-            <div class="skill-row reveal" style="--i:2">
-                <span class="skill-emoji">🎮</span>
-                <div class="skill-info">
-                    <div class="skill-header">
-                        <span class="skill-name pixel-text">GAMING</span>
-                        <span class="skill-pct">99%</span>
-                    </div>
-                    <div class="skill-track"><div class="skill-fill" data-w="99"></div></div>
-                </div>
-            </div>
-            <div class="skill-row reveal" style="--i:3">
-                <span class="skill-emoji">⚽</span>
-                <div class="skill-info">
-                    <div class="skill-header">
-                        <span class="skill-name pixel-text">FÚTBOL</span>
-                        <span class="skill-pct">88%</span>
-                    </div>
-                    <div class="skill-track"><div class="skill-fill" data-w="88"></div></div>
-                </div>
-            </div>
-            <div class="skill-row reveal" style="--i:4">
-                <span class="skill-emoji">😄</span>
-                <div class="skill-info">
-                    <div class="skill-header">
-                        <span class="skill-name pixel-text">ALEGRÍA</span>
-                        <span class="skill-pct">100%</span>
-                    </div>
-                    <div class="skill-track"><div class="skill-fill max" data-w="100"></div></div>
-                </div>
-            </div>
+<!-- ====== BOOK (carta estilo libro Minecraft) ====== -->
+<section id="book" class="section">
+  <h2 class="sec-title reveal">
+    <span class="title-deco">◆</span>LIBRO DE CRAFTEO<span class="title-deco">◆</span>
+  </h2>
+  <div class="book-wrapper reveal" id="book-wrapper">
+    <div class="mc-book" id="mc-book">
+      <div class="book-cover" id="book-cover">
+        <div class="book-cover-stripe"></div>
+        <span class="book-cover-title">📖 TOCA PARA LEER</span>
+      </div>
+      <div class="book-pages" id="book-pages">
+        <div class="book-page-content">
+          <img src="assets/img/fabio_avatar.png" alt="Fabio" class="book-avatar" loading="lazy">
+          <span class="book-crown">👑</span>
+          <div class="book-text" id="typed-book"></div>
+          <div class="book-sign">— Con todo el ❤️ del mundo</div>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- ==================== PHOTO CAROUSEL ==================== -->
-    <section id="gallery" class="section">
-        <h2 class="section-heading pixel-text reveal">
-            <span class="heading-deco">◆</span>
-            MEMORIAS
-            <span class="heading-deco">◆</span>
-        </h2>
-        <p class="section-sub reveal">Desliza para ver las fotos →</p>
-        <div class="carousel-wrap">
-            <div class="carousel" id="carousel">
-                <div class="carousel-card reveal">
-                    <div class="polaroid">
-                        <img src="assets/img/photo1.jpg" alt="Memoria 1" loading="lazy">
-                        <span class="polaroid-label pixel-text">#1</span>
-                    </div>
-                </div>
-                <div class="carousel-card reveal">
-                    <div class="polaroid">
-                        <img src="assets/img/photo2.jpg" alt="Memoria 2" loading="lazy">
-                        <span class="polaroid-label pixel-text">#2</span>
-                    </div>
-                </div>
-                <div class="carousel-card reveal">
-                    <div class="polaroid">
-                        <img src="assets/img/photo3.png" alt="Memoria 3" loading="lazy">
-                        <span class="polaroid-label pixel-text">#3</span>
-                    </div>
-                </div>
-                <div class="carousel-card reveal">
-                    <div class="polaroid">
-                        <img src="assets/img/photo4.png" alt="Memoria 4" loading="lazy">
-                        <span class="polaroid-label pixel-text">#4</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="carousel-dots" id="carousel-dots">
-            <button class="dot active" data-idx="0" aria-label="Foto 1"></button>
-            <button class="dot" data-idx="1" aria-label="Foto 2"></button>
-            <button class="dot" data-idx="2" aria-label="Foto 3"></button>
-            <button class="dot" data-idx="3" aria-label="Foto 4"></button>
-        </div>
-    </section>
+<!-- ====== CREEPER EXPLOSION ====== -->
+<section id="creeper" class="section creeper-section">
+  <div class="creeper-container reveal">
+    <div class="creeper-face" id="creeper-face">
+      <div class="creeper-eyes">
+        <div class="creeper-eye"></div>
+        <div class="creeper-eye"></div>
+      </div>
+      <div class="creeper-mouth">
+        <div class="cr-m"></div><div class="cr-m"></div><div class="cr-m"></div>
+        <div class="cr-m"></div><div class="cr-m"></div>
+      </div>
+    </div>
+    <button id="creeper-btn" class="creeper-btn">
+      <span class="creeper-btn-text">💥 NO TOCAR 💥</span>
+    </button>
+    <span class="creeper-hint">¡ES UN CREEPER! Tócalo si te atreves...</span>
+  </div>
+  <!-- Explosion overlay -->
+  <div class="creeper-boom" id="creeper-boom"></div>
+</section>
 
-    <!-- ==================== SEALED LETTER ==================== -->
-    <section id="letter" class="section letter-section">
-        <div class="envelope-wrapper reveal" id="envelope">
-            <div class="envelope" id="envelope-card">
-                <div class="envelope-flap">
-                    <div class="flap-triangle"></div>
-                </div>
-                <div class="envelope-face">
-                    <div class="seal-stamp pixel-text">✉️</div>
-                    <span class="envelope-label pixel-text">TOCA PARA ABRIR</span>
-                </div>
-            </div>
-            <div class="letter-reveal" id="letter-reveal">
-                <div class="letter-card">
-                    <img src="assets/img/fabio_avatar.png" alt="Fabio" class="letter-avatar" loading="lazy">
-                    <span class="letter-crown">👑</span>
-                    <h3 class="letter-title pixel-text">MENSAJE ESPECIAL</h3>
-                    <div class="letter-body">
-                        <p id="typed-letter"></p>
-                    </div>
-                    <div class="letter-firm">
-                        <span class="firm-line"></span>
-                        <span>Con todo el ❤️ del mundo</span>
-                        <span class="firm-line"></span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+  <div class="footer-pixels" aria-hidden="true"></div>
+  <p class="footer-text">Hecho con ❤️ bloques y goles para <span class="accent">FABIO</span></p>
+  <p class="footer-sub">2026 · Nivel Legendario</p>
+</footer>
 
-    <!-- ==================== FINALE ==================== -->
-    <section id="finale" class="section finale-section">
-        <div class="finale-content reveal">
-            <div class="finale-emojis">🎆🎉🎊🎂🎆</div>
-            <h2 class="finale-title pixel-text">¡QUE EMPIECE LA FIESTA!</h2>
-            <p class="finale-desc">Fabio, 12 años. Un universo de posibilidades. Hoy el mundo es tuyo.</p>
-            <button id="confetti-btn" class="cta-btn finale-btn">
-                <span class="cta-text pixel-text">🎉 CONFETI 🎉</span>
-                <span class="cta-shine"></span>
-            </button>
-        </div>
-    </section>
-
-    <footer class="site-footer">
-        <p class="pixel-text footer-text">Hecho con ❤️ bloques y goles para <span class="accent">FABIO</span></p>
-        <p class="footer-sub">2026 — Nivel Legendario</p>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <script src="js/script.js"></script>
-</body>
-</html>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="js/script.js"></script>
+</body></html>
