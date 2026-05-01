@@ -77,8 +77,13 @@
 
   // ===== START BUTTON =====
   var startBtn = document.getElementById('start-btn');
+  var bgMusic = document.getElementById('bg-music');
   if (startBtn) {
     startBtn.addEventListener('click', function() {
+      if (bgMusic) {
+        bgMusic.volume = 0.5;
+        bgMusic.play().catch(function(e) { console.log('Audio autoplay prevented'); });
+      }
       megaConfetti();
       var scrollCue = document.getElementById('hero-scroll');
       if (scrollCue) scrollCue.style.opacity = '0';
