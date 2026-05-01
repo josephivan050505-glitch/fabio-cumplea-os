@@ -108,19 +108,11 @@
             var bgMusic = document.getElementById('bg-music');
             var flashOverlay = document.getElementById('flash-overlay');
 
-            // Play music (Beat Drop)
+            // Play music (Smooth Intro)
             if (bgMusic) {
                 bgMusic.volume = 0.6;
                 bgMusic.play().catch(function(e){ console.log("Auto-play blocked", e); });
             }
-
-            // Edit Style Effects: Flash & Shake
-            if (flashOverlay) {
-                flashOverlay.classList.add('flash-active');
-                setTimeout(function(){ flashOverlay.classList.remove('flash-active'); }, 1000);
-            }
-            document.body.classList.add('shake-active');
-            setTimeout(function(){ document.body.classList.remove('shake-active'); }, 600);
 
             launchMegaConfetti();
             startBtn.style.transform = 'scale(1.1)';
