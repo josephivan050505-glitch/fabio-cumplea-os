@@ -2,289 +2,327 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FABIO SEBASTIAN — Nivel 12 Desbloqueado</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <title>FABIO — Nivel 12</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Etiqueta de música (El archivo debe guardarse en assets/audio/music.mp3) -->
+    <!-- AUDIO TRACK -->
     <audio id="bg-music" src="assets/audio/music.mp3" loop></audio>
+    <!-- FLASH OVERLAY PARA EL BEAT DROP -->
+    <div id="flash-overlay" class="flash-overlay"></div>
 
-    <!-- LOADING SCREEN -->
+    <!-- SCROLL PROGRESS -->
+    <div id="progress" class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+    <!-- LOADER -->
     <div id="loader" class="loader">
-        <div class="loader-content">
-            <div class="loader-diamond"></div>
-            <p class="loader-text pixel-text">CARGANDO AVENTURA...</p>
-            <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+        <div class="loader-stage">
+            <div class="loader-number pixel-text" id="loader-num">12</div>
+            <div class="loader-sub pixel-text">NIVEL DESBLOQUEADO</div>
+            <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
         </div>
     </div>
 
-    <!-- FLOATING PIXEL PARTICLES -->
-    <div id="particles" class="particles-layer"></div>
+    <!-- CSS PARTICLES -->
+    <div class="particles" aria-hidden="true">
+        <span class="p" style="--i:0;--d:0s;--x:8%;--dur:10s">💎</span>
+        <span class="p" style="--i:1;--d:2s;--x:22%;--dur:12s">⭐</span>
+        <span class="p" style="--i:2;--d:4s;--x:40%;--dur:9s">⛏️</span>
+        <span class="p" style="--i:3;--d:1s;--x:58%;--dur:14s">⚽</span>
+        <span class="p" style="--i:4;--d:3s;--x:73%;--dur:11s">🏆</span>
+        <span class="p" style="--i:5;--d:5s;--x:88%;--dur:13s">🎮</span>
+        <span class="p" style="--i:6;--d:6s;--x:15%;--dur:10s">🧱</span>
+        <span class="p" style="--i:7;--d:7s;--x:65%;--dur:11s">🌟</span>
+        <span class="p" style="--i:8;--d:8s;--x:35%;--dur:12s">🔥</span>
+        <span class="p" style="--i:9;--d:2s;--x:80%;--dur:9s">🎯</span>
+        <span class="p" style="--i:10;--d:9s;--x:50%;--dur:14s">🍀</span>
+        <span class="p" style="--i:11;--d:4s;--x:5%;--dur:10s">🗡️</span>
+    </div>
 
-    <!-- HERO SECTION -->
-    <header id="hero" class="hero parallax">
-        <div class="hero-bg-layer layer-1"></div>
-        <div class="hero-bg-layer layer-2"></div>
-        <div class="hero-bg-layer layer-3"></div>
-        <div class="hero-stars"></div>
-
+    <!-- ==================== HERO ==================== -->
+    <header id="hero" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-vignette"></div>
         <div class="hero-content">
-            <div class="hero-top-glitch">
-                <span class="glitch-text pixel-text" data-text="FELIZ CUMPLEAÑOS">FELIZ CUMPLEAÑOS</span>
+            <div class="hero-badge" id="hero-badge">
+                <div class="badge-ring"></div>
+                <div class="badge-ring ring-2"></div>
+                <span class="badge-num pixel-text">12</span>
+                <span class="badge-lvl pixel-text">LVL</span>
             </div>
-
-            <h1 class="hero-title">
-                <span class="title-line pixel-text title-top">FABIO</span>
-                <span class="title-line pixel-text title-bottom">SEBASTIAN</span>
+            <h1 class="hero-name">
+                <span class="name-line glitch-edit" style="--d:0" data-text="FABIO">FABIO</span>
+                <span class="name-line accent glitch-edit" style="--d:1" data-text="SEBASTIAN">SEBASTIAN</span>
             </h1>
-
-            <div class="level-badge">
-                <div class="level-ring"></div>
-                <div class="level-inner">
-                    <span class="level-num pixel-text">12</span>
-                    <span class="level-label pixel-text">LVL</span>
-                </div>
-                <div class="level-sparkles"></div>
-            </div>
-
-            <div class="achievement-toast">
-                <div class="ach-icon">⭐</div>
-                <div class="ach-text">
-                    <span class="ach-title pixel-text">¡LOGRO DESBLOQUEADO!</span>
-                    <span class="ach-desc">Nuevo Nivel Alcanzado</span>
-                </div>
-            </div>
-
-            <div class="xp-bar-container">
-                <div class="xp-label pixel-text">XP: 12 AÑOS DE EXPERIENCIA</div>
-                <div class="xp-bar">
-                    <div class="xp-fill"></div>
-                    <div class="xp-glow"></div>
-                </div>
-                <div class="xp-nodes">
-                    <span class="xp-node done">1</span><span class="xp-node done">2</span><span class="xp-node done">3</span><span class="xp-node done">4</span>
-                    <span class="xp-node done">5</span><span class="xp-node done">6</span><span class="xp-node done">7</span><span class="xp-node done">8</span>
-                    <span class="xp-node done">9</span><span class="xp-node done">10</span><span class="xp-node done">11</span><span class="xp-node current">12</span>
-                </div>
-            </div>
-
-            <p class="hero-subtitle">¡Un día tan épico como una partida de Minecraft y tan espectacular como un gol de Messi!</p>
-            <button id="start-btn" class="minecraft-btn">
-                <span class="btn-text pixel-text">EMPEZAR AVENTURA</span>
-                <span class="btn-shine"></span>
-                <span class="btn-glow"></span>
+            <p class="hero-tagline">¡Un día tan épico como una partida de Minecraft y tan espectacular como un gol de Messi!</p>
+            <button id="start-btn" class="cta-btn">
+                <span class="cta-text pixel-text">EMPEZAR AVENTURA</span>
+                <span class="cta-shine"></span>
             </button>
-            <div class="scroll-hint pixel-text">▼ SCROLL ▼</div>
+        </div>
+        <div class="scroll-cue" id="scroll-cue">
+            <div class="scroll-pulse"></div>
+            <span class="pixel-text scroll-text">TOCA PARA EXPLORAR</span>
         </div>
     </header>
 
-    <!-- STATS BAR -->
-    <section id="stats" class="stats-bar reveal">
-        <div class="stat">
-            <div class="stat-icon">🗡️</div>
-            <div class="stat-info">
-                <span class="stat-val pixel-text counter" data-target="12">0</span>
-                <span class="stat-label">Años</span>
+    <!-- ==================== TIMELINE ==================== -->
+    <section id="timeline" class="section">
+        <h2 class="section-heading pixel-text reveal">
+            <span class="heading-deco">◆</span>
+            TU HISTORIA
+            <span class="heading-deco">◆</span>
+        </h2>
+        <div class="timeline-track">
+            <div class="timeline-line-bar"></div>
+            <div class="tl-item reveal" style="--i:0">
+                <div class="tl-icon">👶</div>
+                <div class="tl-content">
+                    <span class="tl-year pixel-text">2014</span>
+                    <span class="tl-label">Nació un campeón</span>
+                </div>
             </div>
-        </div>
-        <div class="stat">
-            <div class="stat-icon">💎</div>
-            <div class="stat-info">
-                <span class="stat-val pixel-text counter" data-target="4380">0</span>
-                <span class="stat-label">Días</span>
+            <div class="tl-item reveal" style="--i:1">
+                <div class="tl-icon">🚶</div>
+                <div class="tl-content">
+                    <span class="tl-year pixel-text">2016</span>
+                    <span class="tl-label">Primeros pasos</span>
+                </div>
             </div>
-        </div>
-        <div class="stat">
-            <div class="stat-icon">⚡</div>
-            <div class="stat-info">
-                <span class="stat-val pixel-text counter" data-target="100">0</span>
-                <span class="stat-label">Energía</span>
+            <div class="tl-item reveal" style="--i:2">
+                <div class="tl-icon">⚽</div>
+                <div class="tl-content">
+                    <span class="tl-year pixel-text">2018</span>
+                    <span class="tl-label">Primer gol</span>
+                </div>
             </div>
-        </div>
-        <div class="stat">
-            <div class="stat-icon">🧱</div>
-            <div class="stat-info">
-                <span class="stat-val pixel-text counter" data-target="999">0</span>
-                <span class="stat-label">Mundos</span>
+            <div class="tl-item reveal" style="--i:3">
+                <div class="tl-icon">⛏️</div>
+                <div class="tl-content">
+                    <span class="tl-year pixel-text">2020</span>
+                    <span class="tl-label">Descubrió Minecraft</span>
+                </div>
+            </div>
+            <div class="tl-item reveal highlight" style="--i:4">
+                <div class="tl-icon">🏆</div>
+                <div class="tl-content">
+                    <span class="tl-year pixel-text">HOY</span>
+                    <span class="tl-label">¡NIVEL 12 DESBLOQUEADO!</span>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- QUESTS SECTION -->
-    <section id="quests" class="quests-section">
-        <h2 class="section-title pixel-text reveal">
-            <span class="title-icon">📜</span>
-            TUS MISIONES FAVORITAS
-            <span class="title-icon">📜</span>
+    <!-- ==================== QUESTS (FLIP CARDS) ==================== -->
+    <section id="quests" class="section">
+        <h2 class="section-heading pixel-text reveal">
+            <span class="heading-deco">◆</span>
+            MISIONES
+            <span class="heading-deco">◆</span>
         </h2>
-        <div class="cards-container">
-            <div class="quest-card minecraft-card reveal">
-                <div class="card-img-wrapper">
-                    <img src="assets/img/minecraft_bg.png" alt="Minecraft" class="card-img">
-                    <div class="card-overlay">
-                        <div class="card-difficulty">
-                            <span class="diff-star">★</span>
-                            <span class="diff-star">★</span>
-                            <span class="diff-star">★</span>
-                            <span class="diff-star">★</span>
-                            <span class="diff-star">★</span>
+        <div class="flip-grid">
+            <div class="flip-card reveal" id="card-mc">
+                <div class="flip-inner">
+                    <div class="flip-front mc-front">
+                        <img src="assets/img/minecraft_bg.png" alt="Minecraft" loading="lazy">
+                        <div class="flip-overlay">
+                            <span class="card-emoji">⛏️</span>
+                            <span class="card-title pixel-text">MINECRAFT</span>
+                            <span class="card-hint pixel-text">TOCA PARA VOLTEAR</span>
                         </div>
-                        <span class="difficulty-label pixel-text">DIFICULTAD: EXTREMA</span>
                     </div>
-                </div>
-                <div class="card-content">
-                    <div class="card-icon-row">
-                        <div class="card-pixel-icon">⛏️</div>
-                        <div class="card-pixel-icon">🗡️</div>
-                        <div class="card-pixel-icon">🏰</div>
-                    </div>
-                    <h3 class="card-title pixel-text">MINECRAFT</h3>
-                    <p class="card-desc">¡Sigue construyendo mundos increíbles, sobreviviendo a los creepers y creando lo imposible bloque por bloque!</p>
-                    <div class="card-rewards">
-                        <span class="reward-badge">+500 XP</span>
-                        <span class="reward-badge">+50 💎</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="quest-card messi-card reveal">
-                <div class="card-img-wrapper">
-                    <img src="assets/img/messi.png" alt="Messi" class="card-img">
-                    <div class="card-overlay">
-                        <div class="card-difficulty">
-                            <span class="diff-star gold">★</span>
-                            <span class="diff-star gold">★</span>
-                            <span class="diff-star gold">★</span>
-                            <span class="diff-star gold">★</span>
-                            <span class="diff-star gold">★</span>
+                    <div class="flip-back mc-back">
+                        <span class="back-emoji">🏰</span>
+                        <h3 class="back-title pixel-text">MINECRAFT</h3>
+                        <p class="back-desc">¡A seguir construyendo mundos increíbles, sobreviviendo a los creepers y creando lo imposible bloque por bloque!</p>
+                        <div class="back-rewards">
+                            <span class="reward-pill">+500 XP</span>
+                            <span class="reward-pill">+50 💎</span>
                         </div>
-                        <span class="difficulty-label pixel-text">DIFICULTAD: LEGENDARIA</span>
-                    </div>
-                </div>
-                <div class="card-content">
-                    <div class="card-icon-row">
-                        <div class="card-pixel-icon">⚽</div>
-                        <div class="card-pixel-icon">🏆</div>
-                        <div class="card-pixel-icon">🇦🇷</div>
-                    </div>
-                    <h3 class="card-title pixel-text">FÚTBOL & MESSI</h3>
-                    <p class="card-desc">¡El 10 eterno en la cancha! Sigue la pasión, nunca dejes de gambetear obstáculos y mete goles en cada partido de la vida.</p>
-                    <div class="card-rewards">
-                        <span class="reward-badge">+500 XP</span>
-                        <span class="reward-badge">+10 ⚽</span>
+                        <div class="back-stars">★★★★★</div>
                     </div>
                 </div>
             </div>
+            <div class="flip-card reveal" id="card-messi">
+                <div class="flip-inner">
+                    <div class="flip-front messi-front">
+                        <img src="assets/img/messi.png" alt="Fútbol y Messi" loading="lazy">
+                        <div class="flip-overlay">
+                            <span class="card-emoji">⚽</span>
+                            <span class="card-title pixel-text">FÚTBOL</span>
+                            <span class="card-hint pixel-text">TOCA PARA VOLTEAR</span>
+                        </div>
+                    </div>
+                    <div class="flip-back messi-back">
+                        <span class="back-emoji">🏆</span>
+                        <h3 class="back-title pixel-text">FÚTBOL & MESSI</h3>
+                        <p class="back-desc">¡El 10 eterno en la cancha! Sigue la pasión, nunca dejes de gambetear y mete goles en cada partido de la vida.</p>
+                        <div class="back-rewards">
+                            <span class="reward-pill">+500 XP</span>
+                            <span class="reward-pill">+10 ⚽</span>
+                        </div>
+                        <div class="back-stars gold">★★★★★</div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- SKILLS TREE -->
-    <section id="skills" class="skills-section reveal">
-        <h2 class="section-title pixel-text reveal">
-            <span class="title-icon">🌟</span>
-            ÁRBOL DE HABILIDADES
-            <span class="title-icon">🌟</span>
+    <!-- ==================== SKILLS ==================== -->
+    <section id="skills" class="section">
+        <h2 class="section-heading pixel-text reveal">
+            <span class="heading-deco">◆</span>
+            HABILIDADES
+            <span class="heading-deco">◆</span>
         </h2>
-        <div class="skill-nodes">
-            <div class="skill-node reveal">
-                <div class="skill-icon">🧠</div>
-                <div class="skill-name pixel-text">Creatividad</div>
-                <div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div>
+        <div class="skills-list">
+            <div class="skill-row reveal" style="--i:0">
+                <span class="skill-emoji">🧠</span>
+                <div class="skill-info">
+                    <div class="skill-header">
+                        <span class="skill-name pixel-text">CREATIVIDAD</span>
+                        <span class="skill-pct">95%</span>
+                    </div>
+                    <div class="skill-track"><div class="skill-fill" data-w="95"></div></div>
+                </div>
             </div>
-            <div class="skill-node reveal">
-                <div class="skill-icon">⚡</div>
-                <div class="skill-name pixel-text">Energía</div>
-                <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+            <div class="skill-row reveal" style="--i:1">
+                <span class="skill-emoji">⚡</span>
+                <div class="skill-info">
+                    <div class="skill-header">
+                        <span class="skill-name pixel-text">ENERGÍA</span>
+                        <span class="skill-pct">90%</span>
+                    </div>
+                    <div class="skill-track"><div class="skill-fill" data-w="90"></div></div>
+                </div>
             </div>
-            <div class="skill-node reveal">
-                <div class="skill-icon">🎮</div>
-                <div class="skill-name pixel-text">Gaming</div>
-                <div class="skill-bar"><div class="skill-fill" style="width:99%"></div></div>
+            <div class="skill-row reveal" style="--i:2">
+                <span class="skill-emoji">🎮</span>
+                <div class="skill-info">
+                    <div class="skill-header">
+                        <span class="skill-name pixel-text">GAMING</span>
+                        <span class="skill-pct">99%</span>
+                    </div>
+                    <div class="skill-track"><div class="skill-fill" data-w="99"></div></div>
+                </div>
             </div>
-            <div class="skill-node reveal">
-                <div class="skill-icon">⚽</div>
-                <div class="skill-name pixel-text">Fútbol</div>
-                <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+            <div class="skill-row reveal" style="--i:3">
+                <span class="skill-emoji">⚽</span>
+                <div class="skill-info">
+                    <div class="skill-header">
+                        <span class="skill-name pixel-text">FÚTBOL</span>
+                        <span class="skill-pct">88%</span>
+                    </div>
+                    <div class="skill-track"><div class="skill-fill" data-w="88"></div></div>
+                </div>
             </div>
-            <div class="skill-node reveal">
-                <div class="skill-icon">😄</div>
-                <div class="skill-name pixel-text">Alegría</div>
-                <div class="skill-bar"><div class="skill-fill" style="width:100%"></div></div>
+            <div class="skill-row reveal" style="--i:4">
+                <span class="skill-emoji">😄</span>
+                <div class="skill-info">
+                    <div class="skill-header">
+                        <span class="skill-name pixel-text">ALEGRÍA</span>
+                        <span class="skill-pct">100%</span>
+                    </div>
+                    <div class="skill-track"><div class="skill-fill max" data-w="100"></div></div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- GALLERY SECTION -->
-    <section id="gallery" class="gallery-section">
-        <h2 class="section-title pixel-text reveal">
-            <span class="title-icon">📸</span>
-            12 AÑOS DE AVENTURAS
-            <span class="title-icon">📸</span>
+    <!-- ==================== PHOTO CAROUSEL ==================== -->
+    <section id="gallery" class="section">
+        <h2 class="section-heading pixel-text reveal">
+            <span class="heading-deco">◆</span>
+            MEMORIAS
+            <span class="heading-deco">◆</span>
         </h2>
-        <div class="photo-grid">
-            <div class="photo-item reveal">
-                <img src="assets/img/photo1.jpg" alt="Fabio 1">
-                <div class="photo-frame"></div>
-                <div class="photo-date pixel-text">MEMORIA #1</div>
+        <p class="section-sub reveal">Desliza para ver las fotos →</p>
+        <div class="carousel-wrap">
+            <div class="carousel" id="carousel">
+                <div class="carousel-card reveal">
+                    <div class="polaroid">
+                        <img src="assets/img/photo1.jpg" alt="Memoria 1" loading="lazy">
+                        <span class="polaroid-label pixel-text">#1</span>
+                    </div>
+                </div>
+                <div class="carousel-card reveal">
+                    <div class="polaroid">
+                        <img src="assets/img/photo2.jpg" alt="Memoria 2" loading="lazy">
+                        <span class="polaroid-label pixel-text">#2</span>
+                    </div>
+                </div>
+                <div class="carousel-card reveal">
+                    <div class="polaroid">
+                        <img src="assets/img/photo3.png" alt="Memoria 3" loading="lazy">
+                        <span class="polaroid-label pixel-text">#3</span>
+                    </div>
+                </div>
+                <div class="carousel-card reveal">
+                    <div class="polaroid">
+                        <img src="assets/img/photo4.png" alt="Memoria 4" loading="lazy">
+                        <span class="polaroid-label pixel-text">#4</span>
+                    </div>
+                </div>
             </div>
-            <div class="photo-item reveal">
-                <img src="assets/img/photo2.jpg" alt="Fabio 2">
-                <div class="photo-frame"></div>
-                <div class="photo-date pixel-text">MEMORIA #2</div>
+        </div>
+        <div class="carousel-dots" id="carousel-dots">
+            <button class="dot active" data-idx="0" aria-label="Foto 1"></button>
+            <button class="dot" data-idx="1" aria-label="Foto 2"></button>
+            <button class="dot" data-idx="2" aria-label="Foto 3"></button>
+            <button class="dot" data-idx="3" aria-label="Foto 4"></button>
+        </div>
+    </section>
+
+    <!-- ==================== SEALED LETTER ==================== -->
+    <section id="letter" class="section letter-section">
+        <div class="envelope-wrapper reveal" id="envelope">
+            <div class="envelope" id="envelope-card">
+                <div class="envelope-flap">
+                    <div class="flap-triangle"></div>
+                </div>
+                <div class="envelope-face">
+                    <div class="seal-stamp pixel-text">✉️</div>
+                    <span class="envelope-label pixel-text">TOCA PARA ABRIR</span>
+                </div>
             </div>
-            <div class="photo-item reveal">
-                <img src="assets/img/photo3.png" alt="Fabio 3">
-                <div class="photo-frame"></div>
-                <div class="photo-date pixel-text">MEMORIA #3</div>
-            </div>
-            <div class="photo-item reveal">
-                <img src="assets/img/photo4.png" alt="Fabio 4">
-                <div class="photo-frame"></div>
-                <div class="photo-date pixel-text">MEMORIA #4</div>
+            <div class="letter-reveal" id="letter-reveal">
+                <div class="letter-card">
+                    <img src="assets/img/fabio_avatar.png" alt="Fabio" class="letter-avatar" loading="lazy">
+                    <span class="letter-crown">👑</span>
+                    <h3 class="letter-title pixel-text">MENSAJE ESPECIAL</h3>
+                    <div class="letter-body">
+                        <p id="typed-letter"></p>
+                    </div>
+                    <div class="letter-firm">
+                        <span class="firm-line"></span>
+                        <span>Con todo el ❤️ del mundo</span>
+                        <span class="firm-line"></span>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- SPECIAL MESSAGE -->
-    <section id="message" class="message-section reveal">
-        <div class="message-box">
-            <div class="msg-avatar-wrapper">
-                <div class="msg-avatar-ring"></div>
-                <img src="assets/img/fabio_avatar.png" alt="Fabio" class="msg-avatar">
-            </div>
-            <div class="msg-crown">👑</div>
-            <h2 class="msg-title pixel-text">MENSAJE LEGENDARIO</h2>
-            <div class="msg-text typing-container">
-                <p id="typing-text"></p>
-                <span class="typing-cursor">|</span>
-            </div>
-            <div class="msg-signature">
-                <span class="sig-line"></span>
-                <span class="sig-text">Con todo el ❤️ del mundo</span>
-                <span class="sig-line"></span>
-            </div>
-        </div>
-    </section>
-
-    <!-- FINAL CTA -->
-    <section id="finale" class="finale-section">
+    <!-- ==================== FINALE ==================== -->
+    <section id="finale" class="section finale-section">
         <div class="finale-content reveal">
-            <div class="finale-fireworks">🎆🎉🎊🎂🎆</div>
+            <div class="finale-emojis">🎆🎉🎊🎂🎆</div>
             <h2 class="finale-title pixel-text">¡QUE EMPIECE LA FIESTA!</h2>
-            <p class="finale-sub">Fabio, 12 años, un universo de posibilidades. Hoy el mundo es tuyo.</p>
-            <button id="final-confetti" class="minecraft-btn big-btn">
-                <span class="btn-text pixel-text">🎉 ¡MÁS CONFETI! 🎉</span>
+            <p class="finale-desc">Fabio, 12 años. Un universo de posibilidades. Hoy el mundo es tuyo.</p>
+            <button id="confetti-btn" class="cta-btn finale-btn">
+                <span class="cta-text pixel-text">🎉 CONFETI 🎉</span>
+                <span class="cta-shine"></span>
             </button>
         </div>
     </section>
 
-    <footer>
-        <div class="footer-content">
-            <p class="footer-text pixel-text">Hecho con ❤️ · Bloques · Goles y Magia para <span class="footer-name">FABIO</span></p>
-            <p class="footer-sub">© 2026 — Un Nivel Legendario</p>
-        </div>
+    <footer class="site-footer">
+        <p class="pixel-text footer-text">Hecho con ❤️ bloques y goles para <span class="accent">FABIO</span></p>
+        <p class="footer-sub">2026 — Nivel Legendario</p>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>

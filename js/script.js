@@ -1,375 +1,317 @@
 // =============================================
-// FABIO BIRTHDAY - NIVEL 12 DESBLOQUEADO
-// Epic interactive birthday experience
+// FABIO SEBASTIAN — NIVEL 12 — Mobile-first JS
 // =============================================
 
-document.addEventListener('DOMContentLoaded', () => {
-    // ========== LOADING SCREEN ==========
-    const loader = document.getElementById('loader');
-    const body = document.body;
+(function() {
+    'use strict';
 
-    window.addEventListener('load', () => {
-        setTimeout(() => {
-            loader.classList.add('hidden');
-            body.style.overflow = '';
-            // Trigger initial animations
-            spawnParticles();
-        }, 2000);
+    // ===== UTILS =====
+    var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ===== LOADER =====
+    var loader = document.getElementById('loader');
+    document.body.style.overflow = 'hidden';
+
+    function hideLoader() {
+        if (!loader) return;
+        loader.classList.add('hidden');
+        document.body.style.overflow = '';
+        // Launch hero confetti after loader
+        setTimeout(launchHeroConfetti, 400);
+    }
+
+    // Fallback: hide after 3s even if images haven't loaded
+    var loaderTimeout = setTimeout(hideLoader, 3000);
+    window.addEventListener('load', function() {
+        clearTimeout(loaderTimeout);
+        setTimeout(hideLoader, 1800);
     });
 
-    // Block scroll during loading
-    body.style.overflow = 'hidden';
-
-    // ========== PARTICLES SYSTEM ==========
-    const particlesContainer = document.getElementById('particles');
-    const pixelItems = ['💎', '⛏️', '🗡️', '🧱', '⭐', '🎮', '⚽', '🏆', '🌟', '🍀', '🔥', '🎯'];
-
-    function createParticle() {
-        const particle = document.createElement('div');
-        particle.className = 'particle';
-        particle.textContent = pixelItems[Math.floor(Math.random() * pixelItems.length)];
-        particle.style.left = Math.random() * 100 + '%';
-        particle.style.fontSize = (12 + Math.random() * 20) + 'px';
-        particle.style.animationDuration = (4 + Math.random() * 8) + 's';
-        particle.style.animationName = Math.random() > 0.5 ? 'float-up' : 'float-up-2';
-        particlesContainer.appendChild(particle);
-
-        particle.addEventListener('animationend', () => {
-            particle.remove();
-        });
-    }
-
-    function spawnParticles() {
-        // Initial burst
-        for (let i = 0; i < 15; i++) {
-            setTimeout(() => createParticle(), i * 150);
-        }
-        // Continuous spawning
-        setInterval(() => {
-            if (document.hidden) return;
-            createParticle();
-            if (Math.random() > 0.6) createParticle();
-        }, 800);
-    }
-
-    // ========== PARALLAX EFFECT ==========
-    const hero = document.getElementById('hero');
-    const layer1 = hero.querySelector('.layer-1');
-    const layer2 = hero.querySelector('.layer-2');
-    const layer3 = hero.querySelector('.layer-3');
-
-    function updateParallax() {
-        if (!hero) return;
-        const heroRect = hero.getBoundingClientRect();
-        if (heroRect.bottom < 0 || heroRect.top > window.innerHeight) return;
-
-        const scrollY = window.scrollY;
-        const heroHeight = hero.offsetHeight;
-        const progress = scrollY / heroHeight;
-
-        if (layer1) layer1.style.transform = `translateY(${progress * 30}px)`;
-        if (layer2) layer2.style.transform = `translateY(${progress * 50}px)`;
-        if (layer3) layer3.style.transform = `translateY(${progress * 15}px)`;
-    }
-
-    // ========== SCROLL REVEAL (Intersection Observer) ==========
-    const revealElements = document.querySelectorAll('.reveal');
-
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-                // Trigger skill bar animations when skills section enters view
-                if (entry.target.closest('.skill-node')) {
-                    const fill = entry.target.querySelector('.skill-fill');
-                    if (fill) {
-                        const targetWidth = fill.style.width;
-                        fill.style.width = '0%';
-                        setTimeout(() => { fill.style.width = targetWidth; }, 200);
-                    }
-                }
-            }
-        });
-    }, {
-        threshold: 0.15,
-        rootMargin: '0px 0px -40px 0px'
-    });
-
-    revealElements.forEach(el => revealObserver.observe(el));
-
-    // ========== COUNTER ANIMATION ==========
-    const counters = document.querySelectorAll('.counter');
-
-    const counterObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const counter = entry.target;
-                const target = parseInt(counter.getAttribute('data-target'));
-                const duration = 2000;
-                const start = performance.now();
-
-                function updateCounter(timestamp) {
-                    const elapsed = timestamp - start;
-                    const progress = Math.min(elapsed / duration, 1);
-                    // Ease out cubic
-                    const eased = 1 - Math.pow(1 - progress, 3);
-                    counter.textContent = Math.floor(eased * target);
-
-                    if (progress < 1) {
-                        requestAnimationFrame(updateCounter);
-                    } else {
-                        counter.textContent = target;
-                    }
-                }
-
-                requestAnimationFrame(updateCounter);
-                counterObserver.unobserve(counter);
-            }
-        });
-    }, { threshold: 0.5 });
-
-    counters.forEach(counter => counterObserver.observe(counter));
-
-    // ========== TYPING EFFECT ==========
-    const typingText = document.getElementById('typing-text');
-    const message = `Fabio, hoy cumples 12 años y estás creciendo súper rápido. Eres un campeón, un chico increíble lleno de energía y creatividad. Espero que este nuevo año esté lleno de victorias, de nuevas construcciones en Minecraft y de partidos inolvidables. ¡Te quiero mucho, disfruta tu día al máximo! Feliz cumpleaños, campeón.`;
-
-    let typingStarted = false;
-
-    const typingObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !typingStarted) {
-                typingStarted = true;
-                typeMessage(message, typingText, 0);
-                typingObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.3 });
-
-    if (typingText) {
-        typingObserver.observe(typingText.parentElement);
-    }
-
-    function typeMessage(text, element, index) {
-        if (index < text.length) {
-            element.textContent += text.charAt(index);
-            setTimeout(() => typeMessage(text, element, index + 1), 25 + Math.random() * 15);
-        } else {
-            // Hide cursor after typing
-            const cursor = document.querySelector('.typing-cursor');
-            if (cursor) {
-                setTimeout(() => { cursor.style.display = 'none'; }, 2000);
-            }
-        }
-    }
-
-    // ========== CONFETTI SYSTEM ==========
-    function fireMegaConfetti() {
-        const duration = 5 * 1000;
-        const animationEnd = Date.now() + duration;
-        const colors = ['#4CAF50', '#2E7D32', '#5D4037', '#74B9FF', '#43A1D5',
-                        '#FFFFFF', '#FFD700', '#FF6B35', '#F1C40F', '#64FFDA',
-                        '#E74C3C', '#9B59B6'];
-
-        function randomInRange(min, max) {
-            return Math.random() * (max - min) + min;
-        }
-
-        // Burst 1: Big confetti
-        const interval1 = setInterval(() => {
-            const timeLeft = animationEnd - Date.now();
-            if (timeLeft <= 0) { clearInterval(interval1); return; }
-            const particleCount = 35 * (timeLeft / duration);
-
-            confetti(Object.assign({}, {
-                particleCount: Math.floor(particleCount),
-                spread: 70,
-                colors: colors,
-                origin: { x: 0.2, y: 0.4 },
-                startVelocity: 60,
-                ticks: 200,
-                decay: 0.92,
-                scalar: 1.2
-            }));
-
-            confetti(Object.assign({}, {
-                particleCount: Math.floor(particleCount),
-                spread: 70,
-                colors: colors,
-                origin: { x: 0.8, y: 0.4 },
-                startVelocity: 60,
-                ticks: 200,
-                decay: 0.92,
-                scalar: 1.2
-            }));
-        }, 200);
-
-        // Burst 2: Small fast particles
-        const interval2 = setInterval(() => {
-            const timeLeft = animationEnd - Date.now();
-            if (timeLeft <= 0) { clearInterval(interval2); return; }
+    // ===== HERO CONFETTI (small burst when page appears) =====
+    function launchHeroConfetti() {
+        if (typeof confetti === 'undefined') return;
+        try {
             confetti({
-                particleCount: 25,
-                spread: 120,
-                colors: colors,
-                origin: { x: 0.5, y: 0.3 },
-                startVelocity: 80,
-                ticks: 120,
-                decay: 0.9,
+                particleCount: 40,
+                spread: 70,
+                colors: ['#FFB800', '#5EEAD4', '#74B9FF', '#FF5E3A'],
+                origin: { x: 0.5, y: 0.65 },
+                startVelocity: 45,
+                ticks: 80,
+                decay: 0.92,
                 scalar: 0.8
             });
-        }, 300);
-
-        // Burst 3: Minecraft themed
-        const mcColors = ['#4CAF50', '#2E7D32', '#5D4037', '#8B6914', '#7EC850'];
-        const interval3 = setInterval(() => {
-            const timeLeft = animationEnd - Date.now();
-            if (timeLeft <= 0) { clearInterval(interval3); return; }
-            confetti({
-                particleCount: 15,
-                spread: 360,
-                colors: mcColors,
-                origin: { x: Math.random(), y: Math.random() * 0.5 },
-                startVelocity: 45,
-                ticks: 100,
-                shapes: ['square'],
-                scalar: 1.5
-            });
-        }, 400);
+        } catch(e) {}
     }
 
-    function fireQuickPoof() {
-        const colors = ['#4CAF50', '#FFD700', '#74B9FF', '#FFFFFF', '#FF6B35'];
-        confetti({
-            particleCount: 150,
-            spread: 180,
-            colors: colors,
-            origin: { x: 0.5, y: 0.5 },
-            startVelocity: 50,
-            ticks: 80,
-            decay: 0.9,
-            scalar: 1
+    // ===== MEGA CONFETTI =====
+    function launchMegaConfetti() {
+        if (typeof confetti === 'undefined') return;
+        var colors = ['#FFB800', '#5EEAD4', '#74B9FF', '#FF5E3A', '#4CAF50', '#FFD700', '#fff'];
+
+        // Left burst
+        confetti({ particleCount: 60, spread: 80, colors: colors, origin: { x: 0.15, y: 0.5 }, startVelocity: 55, ticks: 120, decay: 0.92 });
+        // Right burst
+        confetti({ particleCount: 60, spread: 80, colors: colors, origin: { x: 0.85, y: 0.5 }, startVelocity: 55, ticks: 120, decay: 0.92 });
+        // Center burst
+        setTimeout(function() {
+            confetti({ particleCount: 80, spread: 140, colors: colors, origin: { x: 0.5, y: 0.4 }, startVelocity: 70, ticks: 100, decay: 0.9, scalar: 1.2 });
+        }, 200);
+        // Minecraft squares
+        setTimeout(function() {
+            confetti({ particleCount: 30, spread: 360, colors: ['#4CAF50', '#2E7D32', '#5D4037', '#7EC850'], origin: { x: 0.5, y: 0.3 }, startVelocity: 40, ticks: 80, shapes: ['square'], scalar: 1.5 });
+        }, 500);
+    }
+
+    // ===== SCROLL PROGRESS BAR =====
+    var progressFill = document.getElementById('progress-fill');
+    function updateProgress() {
+        if (!progressFill) return;
+        var scrollTop = window.scrollY || window.pageYOffset;
+        var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressFill.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+
+    // ===== SCROLL REVEAL (Intersection Observer) =====
+    var revealEls = document.querySelectorAll('.reveal');
+    var revealObs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                var delay = parseInt(getComputedStyle(entry.target).getPropertyValue('--i') || '0') * 100;
+                setTimeout(function() {
+                    entry.target.classList.add('visible');
+                }, delay);
+
+                // Trigger skill bar fill animations
+                var skillFills = entry.target.querySelectorAll('.skill-fill');
+                skillFills.forEach(function(fill) {
+                    var w = fill.getAttribute('data-w');
+                    if (w) {
+                        fill.style.width = w + '%';
+                    }
+                });
+
+                revealObs.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+    revealEls.forEach(function(el) { revealObs.observe(el); });
+
+    // ===== START BUTTON =====
+    var startBtn = document.getElementById('start-btn');
+    if (startBtn) {
+        startBtn.addEventListener('click', function() {
+            var bgMusic = document.getElementById('bg-music');
+            var flashOverlay = document.getElementById('flash-overlay');
+
+            // Play music (Beat Drop)
+            if (bgMusic) {
+                bgMusic.volume = 0.6;
+                bgMusic.play().catch(function(e){ console.log("Auto-play blocked", e); });
+            }
+
+            // Edit Style Effects: Flash & Shake
+            if (flashOverlay) {
+                flashOverlay.classList.add('flash-active');
+                setTimeout(function(){ flashOverlay.classList.remove('flash-active'); }, 1000);
+            }
+            document.body.classList.add('shake-active');
+            setTimeout(function(){ document.body.classList.remove('shake-active'); }, 600);
+
+            launchMegaConfetti();
+            startBtn.style.transform = 'scale(1.1)';
+            startBtn.style.transition = 'transform 0.15s';
+            setTimeout(function() {
+                startBtn.style.transform = '';
+                startBtn.style.opacity = '0.5';
+                startBtn.style.pointerEvents = 'none';
+            }, 200);
+
+            // Hide scroll cue
+            var cue = document.getElementById('scroll-cue');
+            if (cue) cue.style.opacity = '0';
+
+            // Scroll down
+            var timeline = document.getElementById('timeline');
+            if (timeline) {
+                setTimeout(function() {
+                    timeline.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 100);
+            }
         });
     }
 
-    // ========== START BUTTON ==========
-    const startBtn = document.getElementById('start-btn');
-    const bgMusic = document.getElementById('bg-music');
+    // ===== SCROLL CUE =====
+    var scrollCue = document.getElementById('scroll-cue');
+    if (scrollCue) {
+        scrollCue.addEventListener('click', function() {
+            var timeline = document.getElementById('timeline');
+            if (timeline) timeline.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    }
 
-    startBtn.addEventListener('click', () => {
-        if (bgMusic) {
-            bgMusic.volume = 0.5;
-            bgMusic.play().catch(e => console.log("Navegador bloqueó el autoplay", e));
-        }
-        fireQuickPoof();
-        setTimeout(() => fireMegaConfetti(), 400);
-
-        startBtn.style.transition = 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
-        startBtn.style.transform = 'scale(1.1)';
-        setTimeout(() => {
-            startBtn.style.transform = 'scale(1)';
-            startBtn.style.opacity = '0.6';
-            startBtn.style.pointerEvents = 'none';
-        }, 500);
-
-        // Scroll to stats
-        const stats = document.getElementById('stats');
-        if (stats) {
-            setTimeout(() => {
-                stats.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }, 300);
-        }
-
-        // Spawn extra particles
-        for (let i = 0; i < 20; i++) {
-            setTimeout(() => createParticle(), i * 50);
-        }
+    // ===== FLIP CARDS (tap to flip on mobile, hover on desktop) =====
+    var flipCards = document.querySelectorAll('.flip-card');
+    flipCards.forEach(function(card) {
+        card.addEventListener('click', function(e) {
+            // Only toggle if not already handling hover
+            e.preventDefault();
+            card.classList.toggle('flipped');
+        });
     });
 
-    // ========== FINAL CONFETTI BUTTON ==========
-    const finalBtn = document.getElementById('final-confetti');
-    if (finalBtn) {
-        finalBtn.addEventListener('click', () => {
-            fireMegaConfetti();
-            // Burst extra
-            for (let i = 0; i < 5; i++) {
-                setTimeout(() => fireQuickPoof(), i * 200);
-            }
-            // Spawn tons of particles
-            for (let i = 0; i < 40; i++) {
-                setTimeout(() => createParticle(), i * 30);
-            }
-        });
-    }
+    // ===== CAROUSEL DOTS =====
+    var carousel = document.getElementById('carousel');
+    var dots = document.querySelectorAll('#carousel-dots .dot');
 
-    // ========== SCROLL HINT ==========
-    const scrollHint = document.querySelector('.scroll-hint');
-    if (scrollHint) {
-        scrollHint.addEventListener('click', () => {
-            document.getElementById('stats')?.scrollIntoView({ behavior: 'smooth' });
-        });
-    }
-
-    // ========== SCROLL EVENT LISTENER ==========
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-        if (!ticking) {
-            requestAnimationFrame(() => {
-                updateParallax();
-                ticking = false;
+    if (carousel && dots.length) {
+        // Update active dot on scroll
+        var carouselObs = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    var idx = Array.prototype.indexOf.call(carousel.children, entry.target);
+                    dots.forEach(function(d, i) {
+                        d.classList.toggle('active', i === idx);
+                    });
+                }
             });
-            ticking = true;
+        }, { root: carousel, threshold: 0.6 });
+
+        Array.prototype.forEach.call(carousel.children, function(child) {
+            carouselObs.observe(child);
+        });
+
+        // Click dot to scroll
+        dots.forEach(function(dot) {
+            dot.addEventListener('click', function() {
+                var idx = parseInt(dot.getAttribute('data-idx'));
+                var target = carousel.children[idx];
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }
+            });
+        });
+    }
+
+    // ===== SEALED LETTER =====
+    var envelope = document.getElementById('envelope');
+    var letterReveal = document.getElementById('letter-reveal');
+    var envelopeCard = document.getElementById('envelope-card');
+    var letterOpened = false;
+    var typingText = document.getElementById('typed-letter');
+    var fullMessage = 'Fabio, hoy cumples 12 años y estás creciendo súper rápido. Eres un campeón, un chico increíble lleno de energía y creatividad. Espero que este nuevo año esté lleno de victorias, de nuevas construcciones en Minecraft y de partidos inolvidables. ¡Te quiero mucho, disfruta tu día al máximo!';
+
+    function openEnvelope() {
+        if (letterOpened) return;
+        letterOpened = true;
+
+        if (envelopeCard) {
+            envelopeCard.classList.add('opened');
+            envelopeCard.style.transition = 'transform 0.5s, opacity 0.5s';
+            envelopeCard.style.transform = 'translateY(-20px) scale(0.95)';
+            envelopeCard.style.opacity = '0.5';
+        }
+
+        setTimeout(function() {
+            if (envelopeCard) envelopeCard.style.display = 'none';
+            if (letterReveal) letterReveal.classList.add('open');
+            // Start typing after letter opens
+            setTimeout(function() {
+                typeText(fullMessage, typingText, 0);
+            }, 400);
+
+            // Small confetti burst
+            if (typeof confetti !== 'undefined') {
+                try {
+                    confetti({ particleCount: 30, spread: 60, colors: ['#FFB800','#5EEAD4','#fff'], origin: { x: 0.5, y: 0.5 }, startVelocity: 30, ticks: 60 });
+                } catch(e) {}
+            }
+        }, 500);
+    }
+
+    function typeText(text, el, i) {
+        if (!el) return;
+        if (i < text.length) {
+            el.textContent += text.charAt(i);
+            var speed = isMobile ? 22 : 28;
+            setTimeout(function() { typeText(text, el, i + 1); }, speed + Math.random() * 12);
+        } else {
+            // Remove cursor
+            var cursor = el.parentElement && el.parentElement.querySelector('.typing-cursor');
+            if (cursor) {
+                setTimeout(function() { cursor.style.opacity = '0'; }, 1500);
+            }
+        }
+    }
+
+    if (envelopeCard) {
+        envelopeCard.addEventListener('click', openEnvelope);
+    }
+
+    // ===== FINAL CONFETTI BUTTON =====
+    var confettiBtn = document.getElementById('confetti-btn');
+    if (confettiBtn) {
+        confettiBtn.addEventListener('click', function() {
+            launchMegaConfetti();
+            // Extra bursts
+            setTimeout(function() {
+                if (typeof confetti !== 'undefined') {
+                    try {
+                        confetti({ particleCount: 100, spread: 160, colors: ['#FFB800','#5EEAD4','#74B9FF','#FF5E3A','#4CAF50'], origin: { x: 0.5, y: 0.4 }, startVelocity: 70, ticks: 100, scalar: 1.3 });
+                    } catch(e) {}
+                }
+            }, 300);
+        });
+    }
+
+    // ===== PARALLAX (gyroscope on mobile, mouse on desktop) =====
+    var hero = document.getElementById('hero');
+    var heroContent = hero ? hero.querySelector('.hero-content') : null;
+
+    if (heroContent && !prefersReduced) {
+        if (isMobile && window.DeviceOrientationEvent) {
+            // Gyroscope parallax on mobile
+            window.addEventListener('deviceorientation', function(e) {
+                var x = (e.gamma || 0) / 45; // -1 to 1
+                var y = (e.beta || 0 - 45) / 45; // -1 to 1
+                x = Math.max(-1, Math.min(1, x));
+                y = Math.max(-1, Math.min(1, y));
+                heroContent.style.transform = 'translate(' + (x * 8) + 'px, ' + (y * 4) + 'px)';
+            }, { passive: true });
+        } else {
+            // Mouse parallax on desktop
+            document.addEventListener('mousemove', function(e) {
+                if (!hero) return;
+                var rect = hero.getBoundingClientRect();
+                if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+                var x = (e.clientX - rect.left) / rect.width - 0.5;
+                var y = (e.clientY - rect.top) / rect.height - 0.5;
+                heroContent.style.transform = 'translate(' + (x * 10) + 'px, ' + (y * 8) + 'px)';
+                heroContent.style.transition = 'transform 0.15s ease-out';
+            });
+        }
+    }
+
+    // ===== HIDE SCROLL CUE ON SCROLL =====
+    var scrollCueEl = document.getElementById('scroll-cue');
+    var scrollCueHidden = false;
+    window.addEventListener('scroll', function() {
+        if (scrollCueEl && !scrollCueHidden && window.scrollY > 100) {
+            scrollCueHidden = true;
+            scrollCueEl.style.opacity = '0';
+            scrollCueEl.style.transition = 'opacity 0.5s';
         }
     }, { passive: true });
 
-    // Initial parallax
-    updateParallax();
+    // ===== INITIAL PROGRESS =====
+    updateProgress();
 
-    // ========== MOUSE GLOW FOLLOW ==========
-    const heroContent = document.querySelector('.hero-content');
-    if (heroContent) {
-        document.addEventListener('mousemove', (e) => {
-            if (!hero || !heroContent) return;
-            const heroRect = hero.getBoundingClientRect();
-            if (heroRect.bottom < 0 || heroRect.top > window.innerHeight) return;
+    // ===== DEBUG =====
+    console.log('%c🎮 NIVEL 12 DESBLOQUEADO — FABIO SEBASTIAN', 'font-size:16px;font-weight:bold;color:#FFB800;');
+    console.log('%c¡Feliz cumpleaños, campeón! ⚽⛏️🏆', 'font-size:12px;color:#5EEAD4;');
 
-            const x = (e.clientX - heroRect.left) / heroRect.width - 0.5;
-            const y = (e.clientY - heroRect.top) / heroRect.height - 0.5;
-
-            heroContent.style.transform = `translate(${x * 10}px, ${y * 10}px)`;
-            heroContent.style.transition = 'transform 0.1s ease-out';
-        });
-
-        document.addEventListener('mouseleave', () => {
-            if (heroContent) {
-                heroContent.style.transform = 'translate(0, 0)';
-                heroContent.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
-            }
-        });
-    }
-
-    // ========== BACKGROUND CONFETTI ON CLICK ==========
-    document.addEventListener('click', (e) => {
-        // Small poof on any click in the page
-        const x = e.clientX / window.innerWidth;
-        const y = e.clientY / window.innerHeight;
-        confetti({
-            particleCount: 8,
-            spread: 30,
-            colors: ['#FFD700', '#64FFDA', '#FF6B35'],
-            origin: { x, y },
-            startVelocity: 20,
-            ticks: 40,
-            decay: 0.9,
-            scalar: 0.6
-        });
-    });
-
-    console.log('%c🎮 %cFELIZ CUMPLEAÑOS FABIO SEBASTIAN! %cNIVEL 12 DESBLOQUEADO %c🎮',
-        'font-size: 20px;',
-        'font-size: 24px; font-weight: bold; color: #FFD700;',
-        'font-size: 16px; color: #64FFDA;',
-        'font-size: 20px;');
-    console.log('%c¡Que tengas un día legendario, campeón! ⚽⛏️🏆',
-        'font-size: 14px; color: #74B9FF;');
-});
+})();
