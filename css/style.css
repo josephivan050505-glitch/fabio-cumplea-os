@@ -4,18 +4,18 @@
    ============================================= */
 
 :root {
-    --bg: #03001C;          /* Noche cósmica profunda */
-    --surface: rgba(15, 20, 45, 0.5); /* Cristal oscuro mágico */
-    --surface2: rgba(30, 40, 80, 0.7);
-    --accent: #FFD700;      /* Oro Puro */
-    --accent2: #00E676;     /* Esmeralda Minecraft */
-    --diamond: #00E5FF;     /* Diamante brillante */
-    --grass: #4CAF50;
+    --bg: #78A7FF;          /* Cielo Minecraft */
+    --surface: #C6C6C6;     /* Gris UI Minecraft */
+    --surface2: #8B8B8B;    /* Gris oscuro UI Minecraft */
+    --accent: #55FF55;      /* Verde Minecraft */
+    --accent2: #FFFF55;     /* Amarillo Minecraft */
+    --diamond: #55FFFF;     /* Diamante Minecraft */
+    --grass: #55AA55;
     --green: #388E3C;
-    --blue: #0288D1;
-    --sky: #03A9F4;
-    --muted: #A0B0C0;
-    --text: #FFFFFF;        /* Blanco brillante para contraste */
+    --blue: #5555FF;
+    --sky: #78A7FF;
+    --muted: #555555;
+    --text: #3F3F3F;        /* Texto UI oscuro */
     --white: #fff;
     --font-pixel: 'Press Start 2P', cursive;
     --font-body: 'Inter', system-ui, sans-serif;
@@ -31,11 +31,10 @@ html {
 
 body {
     font-family: var(--font-body);
-    background: linear-gradient(135deg, #03001C 0%, #17103C 50%, #081B2A 100%);
-    background-attachment: fixed;
+    background: var(--bg);
     color: var(--text);
     overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
+    -webkit-font-smoothing: none;
 }
 
 body::before {
@@ -43,9 +42,7 @@ body::before {
     position: fixed;
     inset: 0;
     background: url('../assets/img/minecraft_bg.png') center/cover no-repeat;
-    opacity: 0.12;
-    mix-blend-mode: screen;
-    filter: blur(2px) saturate(1.5);
+    opacity: 1; /* Pura luz de día de Minecraft */
     z-index: -1;
 }
 
@@ -53,6 +50,8 @@ body::before {
     font-family: var(--font-pixel);
     line-height: 1.5;
     letter-spacing: 0.02em;
+    color: var(--white);
+    text-shadow: 2px 2px 0px #3F3F3F; /* Sombra de texto clásica Minecraft */
 }
 
 /* =============================================
@@ -332,24 +331,22 @@ body::before {
     100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* TAGLINE */
+/* TAGLINE MINECRAFT UI */
 .hero-tagline {
-    font-size: clamp(0.9rem, 3.5vw, 1.2rem);
-    color: rgba(255,255,255,0.9);
-    background: var(--surface);
+    font-size: clamp(0.8rem, 3.5vw, 1rem);
+    color: #3F3F3F;
+    background: #C6C6C6;
     padding: 15px 20px;
-    border-radius: 16px;
-    border: 1px solid rgba(255, 215, 0, 0.3); /* Borde dorado suave */
-    box-shadow: 0 10px 40px rgba(0,0,0,0.3), inset 0 0 20px rgba(0,229,255,0.05);
-    backdrop-filter: blur(12px);
+    border: 4px solid #000;
+    border-top-color: #FFFFFF;
+    border-left-color: #FFFFFF;
+    border-right-color: #555555;
+    border-bottom-color: #555555;
+    box-shadow: inset 4px 4px 0px #EAEAEA, inset -4px -4px 0px #8B8B8B, 0 10px 20px rgba(0,0,0,0.5);
     max-width: 420px;
     line-height: 1.6;
-    font-weight: 400;
+    font-weight: 800;
     animation: fade-up 1s cubic-bezier(0.16, 1, 0.3, 1) 1.2s both;
-}
-    line-height: 1.6;
-    font-weight: 300;
-    animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1s both;
 }
 
 @keyframes fade-up {
@@ -357,7 +354,7 @@ body::before {
     100% { opacity: 1; transform: translateY(0); }
 }
 
-/* CTA BUTTON */
+/* CTA BUTTON MINECRAFT GRASS BLOCK */
 .cta-btn {
     position: relative;
     display: inline-flex;
@@ -366,16 +363,16 @@ body::before {
     font-family: var(--font-pixel);
     font-size: clamp(0.55rem, 2.5vw, 0.75rem);
     color: #fff;
-    background: linear-gradient(180deg, var(--green) 0%, #2a6e2e 100%);
-    border: 3px solid #fff;
+    text-shadow: 2px 2px 0px #3F3F3F;
+    background: #866043; /* Dirt color */
+    border: 4px solid #000;
+    border-top: 12px solid #55AA55; /* Grass top */
+    border-left-color: #A06540;
+    border-right-color: #5C4033;
+    border-bottom-color: #3B2415;
     padding: 16px 28px;
     cursor: pointer;
-    overflow: hidden;
-    box-shadow:
-        inset 4px 4px 0 rgba(255,255,255,0.15),
-        inset -4px -4px 0 rgba(0,0,0,0.2),
-        0 6px 0 #1a5e1a,
-        0 8px 20px rgba(0,0,0,0.4);
+    box-shadow: 0 8px 0 #000, 0 15px 20px rgba(0,0,0,0.5);
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
     animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.4s both;
@@ -384,12 +381,8 @@ body::before {
 }
 
 .cta-btn:active {
-    transform: translateY(3px);
-    box-shadow:
-        inset 4px 4px 0 rgba(255,255,255,0.15),
-        inset -4px -4px 0 rgba(0,0,0,0.2),
-        0 3px 0 #1a5e1a,
-        0 4px 10px rgba(0,0,0,0.3);
+    transform: translateY(8px);
+    box-shadow: 0 0px 0 #000, 0 5px 10px rgba(0,0,0,0.5);
 }
 
 .cta-shine {
@@ -605,8 +598,9 @@ body::before {
     inset: 0;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    border-radius: 16px;
+    border-radius: 0;
     overflow: hidden;
+    border: 4px solid #000;
 }
 
 /* FRONT */
@@ -668,13 +662,25 @@ body::before {
 }
 
 .mc-back {
-    background: linear-gradient(135deg, #1a4d1a, #0d2e0d);
-    border: 2px solid var(--grass);
+    background: #55AA55;
+    border-top-color: #A0FFA0;
+    border-left-color: #A0FFA0;
+    border-right-color: #2B552B;
+    border-bottom-color: #2B552B;
 }
 
 .messi-back {
-    background: linear-gradient(135deg, #1a3a5c, #0d1f33);
-    border: 2px solid var(--blue);
+    background: #5555FF;
+    border-top-color: #A0A0FF;
+    border-left-color: #A0A0FF;
+    border-right-color: #2B2B7F;
+    border-bottom-color: #2B2B7F;
+}
+
+.back-title {
+    font-size: 0.75rem;
+    color: #FFFFFF !important;
+    text-shadow: 2px 2px 0px #3F3F3F;
 }
 
 .back-emoji {
@@ -742,11 +748,14 @@ body::before {
     align-items: center;
     gap: 12px;
     padding: 12px 16px;
-    background: var(--surface);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
-    border-radius: 16px;
-    backdrop-filter: blur(12px);
+    background: #C6C6C6;
+    border: 4px solid #000;
+    border-top-color: #FFFFFF;
+    border-left-color: #FFFFFF;
+    border-right-color: #555555;
+    border-bottom-color: #555555;
+    box-shadow: inset 4px 4px 0px #EAEAEA, inset -4px -4px 0px #8B8B8B;
+    color: #3F3F3F;
 }
 
 .skill-emoji {
@@ -756,9 +765,12 @@ body::before {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--surface2);
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    background: #8B8B8B;
+    border: 4px solid #000;
+    border-top-color: #555555;
+    border-left-color: #555555;
+    border-right-color: #FFFFFF;
+    border-bottom-color: #FFFFFF;
     flex-shrink: 0;
 }
 
@@ -776,22 +788,24 @@ body::before {
 
 .skill-name {
     font-size: 0.65rem;
-    color: var(--text);
-    font-weight: 600;
+    color: #3F3F3F;
+    font-weight: 800;
+    font-family: var(--font-pixel);
 }
 
 .skill-pct {
     font-size: 0.75rem;
     font-weight: 700;
-    color: var(--accent);
+    color: var(--grass);
 }
 
 .skill-track {
-    height: 10px;
-    background: rgba(0,0,0,0.1);
-    border-radius: 5px;
-    overflow: hidden;
-    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+    height: 12px;
+    background: #3F3F3F;
+    border: 2px solid #000;
+    border-bottom-color: #FFFFFF;
+    border-right-color: #FFFFFF;
+    box-shadow: none;
 }
 
 .skill-fill {
@@ -1229,53 +1243,79 @@ body::before {
     font-size: 0.7rem;
 }
 
-/* EPIC ENVELOPE REDESIGN */
+/* MINECRAFT CHEST (ENVELOPE REPLACEMENT) */
 .envelope {
-    background: linear-gradient(135deg, #FFD700 0%, #B8860B 100%);
-    border-radius: 12px;
-    box-shadow: 0 20px 50px rgba(255, 215, 0, 0.2), inset 0 0 15px rgba(255,255,255,0.6);
-    border: 2px solid #FFF8DC;
+    background: #A0522D; /* Madera del cofre */
+    border: 4px solid #000;
+    border-radius: 0;
+    box-shadow: inset 4px 4px 0 #CD853F, inset -4px -4px 0 #5C4033, 0 20px 0 rgba(0,0,0,0.3);
     position: relative;
+    width: 250px;
+    height: 150px;
+    margin: 0 auto;
 }
 .envelope-face {
-    background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,0.15) 100%);
-    border-radius: 12px;
-}
-.seal-stamp {
-    background: #8B0000;
-    border: 3px solid #FFD700;
-    border-radius: 50%;
-    width: 50px;
-    height: 50px;
+    background: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem !important;
-    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
-    animation: pulse-glow 2s infinite;
-    margin: 0 auto;
+    border-radius: 0;
 }
-@keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
-    50% { box-shadow: 0 0 30px rgba(255, 215, 0, 0.9), inset 0 0 10px #FFD700; }
+.flap-triangle {
+    width: 100%;
+    height: 75px; /* Mitad superior del cofre */
+    background: #8B4513;
+    border-bottom: 4px solid #000;
+    clip-path: none;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: top center;
+    box-shadow: inset 4px 4px 0 #CD853F, inset -4px 0 0 #5C4033;
+}
+.envelope.opened .flap-triangle {
+    transform: rotateX(110deg);
+}
+.seal-stamp {
+    background: #C0C0C0; /* Pestillo de hierro */
+    border: 4px solid #000;
+    border-radius: 0;
+    width: 16px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent !important;
+    text-shadow: none;
+    box-shadow: inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #808080;
+    animation: none;
+    position: absolute;
+    top: 59px;
+    z-index: 10;
 }
 .letter-card {
-    background: rgba(15, 20, 45, 0.95);
-    color: #FFF;
-    border: 1px solid rgba(255, 215, 0, 0.4);
-    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(255, 215, 0, 0.15);
-    backdrop-filter: blur(10px);
-    border-radius: 16px;
+    background: #E8D4A2; /* Cartel de abedul */
+    color: #3F3F3F;
+    border: 6px solid #8B4513;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border-radius: 0;
     padding: 30px 20px;
+    font-family: var(--font-pixel);
+    font-size: 0.65rem;
+    line-height: 1.8;
 }
-.letter-title { color: var(--accent); text-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
-.letter-body { color: rgba(255,255,255,0.9); }
-.firm-line { background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+.letter-title { color: #5C4033; text-shadow: none; font-size: 0.9rem; margin-bottom: 15px; }
+.letter-body { color: #3F3F3F; }
+.firm-line { display: none; }
 
-/* POLAROID FIX FOR DARK THEME */
+/* POLAROID TO ITEM FRAME */
 .polaroid {
-    background: #fff;
-    padding: 12px 12px 40px 12px;
+    background: #C6C6C6;
+    padding: 12px;
+    border: 4px solid #000;
+    border-top-color: #FFFFFF;
+    border-left-color: #FFFFFF;
+    border-right-color: #555555;
+    border-bottom-color: #555555;
     box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    border-radius: 0;
 }
-.polaroid-label { color: #3E2723; font-weight: bold; }
+.polaroid-label { position: static; display: block; margin-top: 10px; color: #3F3F3F; font-weight: 800; font-family: var(--font-pixel); font-size: 0.5rem; text-shadow: none; }
