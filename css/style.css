@@ -46,6 +46,29 @@ body::before {
     z-index: -1;
 }
 
+/* MINECRAFT CLOUDS */
+.mc-clouds-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 40vh;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.8;
+}
+.mc-cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: inset -8px -8px 0 rgba(220, 220, 220, 0.9);
+    animation: move-clouds linear infinite;
+}
+@keyframes move-clouds {
+    0% { transform: translateX(100vw); }
+    100% { transform: translateX(-200px); }
+}
+
 .pixel-text {
     font-family: var(--font-pixel);
     line-height: 1.5;
@@ -1003,22 +1026,22 @@ body::before {
 }
 
 .letter-card {
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 20px;
+    background: #E8D4A2; /* Papel de Minecraft */
+    border: 4px solid #4a3424;
+    border-radius: 4px;
     padding: 32px 24px;
     text-align: center;
     position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 20px rgba(139, 69, 19, 0.2);
+    color: #000;
 }
 
 .letter-avatar {
     width: 90px;
     height: 90px;
-    border-radius: 50%;
+    border-radius: 0; /* Estilo Minecraft (cuadrado) */
     object-fit: cover;
-    border: 3px solid rgba(255,184,0,0.4);
+    border: 4px solid #000;
     box-shadow: 0 6px 20px rgba(0,0,0,0.3);
     margin-bottom: 8px;
 }
@@ -1042,17 +1065,16 @@ body::before {
 }
 
 .letter-body {
-    font-size: clamp(0.9rem, 3.5vw, 1rem);
+    font-size: clamp(0.85rem, 3.5vw, 1rem);
     line-height: 1.8;
-    color: rgba(255,255,255,0.8);
-    font-weight: 300;
-    background: rgba(0,0,0,0.15);
-    padding: 16px;
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.05);
+    color: #000;
+    font-weight: 600;
+    background: transparent;
+    padding: 10px;
     text-align: left;
     margin-bottom: 16px;
     min-height: 80px;
+    font-family: 'Inter', sans-serif;
 }
 
 .typing-cursor {
@@ -1111,15 +1133,32 @@ body::before {
 
 .finale-title {
     font-size: clamp(0.8rem, 4vw, 1.1rem);
-    color: var(--accent);
-    text-shadow: 0 0 20px rgba(255,184,0,0.5);
+    color: var(--white);
+    text-shadow: 2px 2px 0 #000;
+    background: #C6C6C6;
+    border: 4px solid #000;
+    border-top-color: #FFFFFF;
+    border-left-color: #FFFFFF;
+    border-right-color: #555555;
+    border-bottom-color: #555555;
+    padding: 15px 25px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    margin-bottom: 15px;
 }
 
 .finale-desc {
-    color: var(--muted);
-    font-weight: 300;
-    font-size: clamp(0.9rem, 3.5vw, 1rem);
+    color: #3F3F3F;
+    font-weight: 800;
+    font-size: clamp(0.8rem, 3vw, 0.9rem);
     max-width: 350px;
+    background: #C6C6C6;
+    border: 4px solid #000;
+    border-top-color: #FFFFFF;
+    border-left-color: #FFFFFF;
+    border-right-color: #555555;
+    border-bottom-color: #555555;
+    padding: 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
 }
 
 .finale-btn {
